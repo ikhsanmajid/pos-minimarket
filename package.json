@@ -3,12 +3,9 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vp build",
-        "build:ssr": "vp build && vp build --ssr",
-        "dev": "vp dev",
-        "check": "vp check",
-        "check:fix": "vp check --fix",
-        "types:check": "tsc --noEmit"
+        "dev": "vite",
+        "build": "vite build",
+        "vercel-build": "vite build"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
