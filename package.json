@@ -5,7 +5,7 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
-        "vercel-build": "vite build"
+        "vercel-build": "npm install --include=dev && vite build"
     },
     "dependencies": {
         "@base-ui/react": "^1.9.0",
