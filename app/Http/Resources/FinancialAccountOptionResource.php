@@ -3,7 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\FinancialAccountType;
-use App\Models\FinancialAccount;
+use App\Models\Finance\FinancialAccount;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 

@@ -21,7 +21,7 @@ import {
 import { toast } from 'react-toastify'
 import type { PageProps } from '@/types'
 import { useAuth } from '@/hooks/use-auth'
-import FinancialCategoryController from '@/actions/App/Http/Controllers/FinancialCategoryController'
+import FinancialCategoryController from '@/actions/App/Http/Controllers/Finance/FinancialCategoryController'
 import FinancialCategorySearch, {
     type FinancialCategoryFilters,
 } from './component/FinancialCategorySearch'

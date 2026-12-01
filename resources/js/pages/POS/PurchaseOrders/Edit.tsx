@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { Field, FieldError } from '@/components/ui/field'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowLeft, Plus, Trash2, ShoppingBag, Calendar, Calculator, AlertTriangle, Lock } from 'lucide-react'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 import SelectSupplierAsync, { type SupplierOption as AsyncSupplierOption } from './component/SelectSupplierAsync'
 import SelectProductAsync, { type ProductOption as AsyncProductOption } from './component/SelectProductAsync'
 import {

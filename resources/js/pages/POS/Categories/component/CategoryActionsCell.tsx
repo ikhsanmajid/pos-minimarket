@@ -11,7 +11,7 @@ import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
 import { DialogEditCategory } from './DialogEditCategory'
 import { AlertDialogDeleteCategory } from './AlertDialogDeleteCategory'
 import type { CategoryRow } from '../Category'
-import CategoryController from '@/actions/App/Http/Controllers/CategoryController'
+import CategoryController from '@/actions/App/Http/Controllers/Catalog/CategoryController'
 
 interface CategoryActionsCellProps {
     category: CategoryRow

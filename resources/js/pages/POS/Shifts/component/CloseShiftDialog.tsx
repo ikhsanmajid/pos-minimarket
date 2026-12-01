@@ -28,7 +28,7 @@ import {
     RotateCcw,
     ShieldAlert,
 } from 'lucide-react'
-import CashierShiftController from '@/actions/App/Http/Controllers/CashierShiftController'
+import CashierShiftController from '@/actions/App/Http/Controllers/Shifts/CashierShiftController'
 import {
     DEFAULT_DENOMINATIONS,
     formatRupiah,

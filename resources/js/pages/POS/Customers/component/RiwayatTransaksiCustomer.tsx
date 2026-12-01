@@ -6,8 +6,8 @@ import { DataTable, type DataTableColumn } from '@/components/dataTable'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import { cn, formatRupiah } from '@/lib/utils'
 import { Eye, Loader2, RefreshCw } from 'lucide-react'
-import CustomerController from '@/actions/App/Http/Controllers/CustomerController'
-import TransactionController from '@/actions/App/Http/Controllers/TransactionController'
+import CustomerController from '@/actions/App/Http/Controllers/Loyalty/CustomerController'
+import TransactionController from '@/actions/App/Http/Controllers/Pos/TransactionController'
 import type { CustomerRow } from '../Customer'
 
 export interface CustomerTransactionRow {

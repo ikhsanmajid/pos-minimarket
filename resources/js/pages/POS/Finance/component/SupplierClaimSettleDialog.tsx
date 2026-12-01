@@ -18,7 +18,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import SupplierPromoClaimController from '@/actions/App/Http/Controllers/SupplierPromoClaimController'
+import SupplierPromoClaimController from '@/actions/App/Http/Controllers/Promotions/SupplierPromoClaimController'
 import { Banknote, FileMinus2, PackagePlus } from 'lucide-react'
 import { formatIdrCurrency, type SupplierPromoClaimRow } from './supplierPromoClaimColumns'
 

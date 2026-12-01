@@ -24,7 +24,7 @@ import {
     Trash2,
     Upload,
 } from 'lucide-react'
-import StoreSettingController from '@/actions/App/Http/Controllers/StoreSettingController'
+import StoreSettingController from '@/actions/App/Http/Controllers/Settings/StoreSettingController'
 import type {
     PageProps,
     RoundingModeOption,

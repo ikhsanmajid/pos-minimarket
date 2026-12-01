@@ -2,7 +2,7 @@
 
 namespace Database\Factories;
 
-use App\Models\CashRegister;
+use App\Models\Shifts\CashRegister;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

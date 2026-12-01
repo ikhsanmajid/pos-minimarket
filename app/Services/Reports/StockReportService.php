@@ -4,9 +4,9 @@ namespace App\Services\Reports;
 
 use App\Enums\StockMovementType;
 use App\Enums\TransactionStatus;
-use App\Models\Product;
-use App\Models\StockMovement;
-use App\Models\TransactionDetail;
+use App\Models\Catalog\Product;
+use App\Models\Inventory\StockMovement;
+use App\Models\Pos\TransactionDetail;
 use Carbon\CarbonImmutable;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;

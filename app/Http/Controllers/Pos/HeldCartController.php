@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Pos;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\HoldTransactionRequest;
-use App\Models\HeldTransaction;
-use App\Models\Transaction;
-use App\Models\User;
+use App\Http\Requests\Pos\HoldTransactionRequest;
+use App\Models\Pos\HeldTransaction;
+use App\Models\Pos\Transaction;
+use App\Models\Users\User;
 use App\Services\Pos\HeldCartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;

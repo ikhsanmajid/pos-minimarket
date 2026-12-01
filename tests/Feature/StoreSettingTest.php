@@ -3,9 +3,9 @@
 use App\Enums\ActivityLogCategory;
 use App\Enums\RoundingMode;
 use App\Enums\UserRoles;
-use App\Models\StoreSetting;
-use App\Models\User;
-use App\Services\StoreSettingService;
+use App\Models\Settings\StoreSetting;
+use App\Models\Users\User;
+use App\Services\Settings\StoreSettingService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;

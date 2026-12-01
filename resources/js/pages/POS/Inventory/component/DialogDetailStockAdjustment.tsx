@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import { ArrowRight, CheckCircle2, Loader2, XCircle } from 'lucide-react'
 import { cn, formatRupiah } from '@/lib/utils'
-import StockAdjustmentController from '@/actions/App/Http/Controllers/StockAdjustmentController'
+import StockAdjustmentController from '@/actions/App/Http/Controllers/Inventory/StockAdjustmentController'
 import type { StockAdjustmentRow } from '../StockAdjustment'
 
 interface DialogDetailStockAdjustmentProps {

@@ -15,7 +15,7 @@ import { DataTable, type DataTableColumn } from '@/components/dataTable'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import { History, Eye, RefreshCw, Loader2, ArrowRight, ImageIcon, ExternalLink } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 import type { DetailProductData } from '../DetailProduct'
 
 export type ProductActivity = {

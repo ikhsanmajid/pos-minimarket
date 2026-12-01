@@ -2,7 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import AsyncSelect from 'react-select/async';
 import { useDebouncedCallback } from 'use-debounce';
 import { cn } from '@/lib/utils';
-import CategoryController from '@/actions/App/Http/Controllers/CategoryController';
+import CategoryController from '@/actions/App/Http/Controllers/Catalog/CategoryController';
 import type { ActionMeta, SingleValue } from 'react-select';
 
 export interface CategoryOption {

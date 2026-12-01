@@ -7,7 +7,7 @@ import { SummaryStatCard, SummaryStatGrid } from '@/components/SummaryStatCard'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/hooks/use-auth'
 import { toast } from 'react-toastify'
-import SupplierPromoClaimController from '@/actions/App/Http/Controllers/SupplierPromoClaimController'
+import SupplierPromoClaimController from '@/actions/App/Http/Controllers/Promotions/SupplierPromoClaimController'
 import type { PageProps } from '@/types'
 import { CheckCircle2, ClipboardCheck, Clock, Send, Truck } from 'lucide-react'
 import {

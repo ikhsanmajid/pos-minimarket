@@ -13,7 +13,7 @@ import { Plus, Lock, ShieldAlert, ClipboardList, CheckCircle2, Clock, XCircle } 
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import PurchaseOrderTableToolbar, { type PurchaseOrderFilters } from './component/PurchaseOrderSearch'
 import { PurchaseOrderActionsCell } from './component/PurchaseOrderActionsCell'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 import { DataTableSortHeader } from '@/components/dataTableSortHeader'
 import {
     formatRupiah,

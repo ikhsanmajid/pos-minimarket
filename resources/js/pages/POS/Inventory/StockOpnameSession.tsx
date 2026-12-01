@@ -27,7 +27,7 @@ import {
     XCircle,
 } from 'lucide-react'
 import type { PageProps } from '@/types'
-import StockOpnameController from '@/actions/App/Http/Controllers/StockOpnameController'
+import StockOpnameController from '@/actions/App/Http/Controllers/Inventory/StockOpnameController'
 import { DialogFinalizeStockOpname } from './component/DialogFinalizeStockOpname'
 
 export interface OpnameSessionItem {

@@ -17,7 +17,7 @@ import {
     Scale,
 } from 'lucide-react'
 import type { PageProps } from '@/types'
-import StockOpnameController from '@/actions/App/Http/Controllers/StockOpnameController'
+import StockOpnameController from '@/actions/App/Http/Controllers/Inventory/StockOpnameController'
 import { StockOpnameSearch, type StockOpnameFilters } from './component/StockOpnameSearch'
 import { DialogCreateStockOpname } from './component/DialogCreateStockOpname'
 import type { SelectOptionItem } from './component/StockAdjustmentSearch'

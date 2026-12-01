@@ -3,8 +3,8 @@
 namespace App\Services\Finance;
 
 use App\Enums\ActivityLogCategory;
-use App\Models\Supplier;
-use App\Models\User;
+use App\Models\Procurement\Supplier;
+use App\Models\Users\User;
 use Illuminate\Database\Eloquent\Model;
 
 class SupplierCreditService

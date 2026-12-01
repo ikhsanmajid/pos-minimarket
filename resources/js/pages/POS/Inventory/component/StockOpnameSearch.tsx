@@ -10,7 +10,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { ArrowDown, ArrowUp, Loader2, Search, X } from 'lucide-react'
-import StockOpnameController from '@/actions/App/Http/Controllers/StockOpnameController'
+import StockOpnameController from '@/actions/App/Http/Controllers/Inventory/StockOpnameController'
 import type { SelectOptionItem } from './StockAdjustmentSearch'
 
 export interface StockOpnameFilters {

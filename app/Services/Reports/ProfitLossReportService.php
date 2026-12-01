@@ -9,14 +9,14 @@ use App\Enums\StockAdjustmentStatus;
 use App\Enums\StockAdjustmentType;
 use App\Enums\StockOpnameStatus;
 use App\Enums\TransactionStatus;
-use App\Models\FinancialTransaction;
-use App\Models\SalesReturn;
-use App\Models\SalesReturnItem;
-use App\Models\StockAdjustment;
-use App\Models\StockOpname;
-use App\Models\StockOpnameItem;
-use App\Models\Transaction;
-use App\Models\TransactionDetail;
+use App\Models\Finance\FinancialTransaction;
+use App\Models\Inventory\StockAdjustment;
+use App\Models\Inventory\StockOpname;
+use App\Models\Inventory\StockOpnameItem;
+use App\Models\Pos\SalesReturn;
+use App\Models\Pos\SalesReturnItem;
+use App\Models\Pos\Transaction;
+use App\Models\Pos\TransactionDetail;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -391,10 +391,10 @@ class ProfitLossReportService
         $total = $sorted->count();
         $items = $sorted->forPage($page, $perPage)->values();
 
-        return (new LengthAwarePaginator($items, $total, $perPage, $page, [
+        return new LengthAwarePaginator($items, $total, $perPage, $page, [
             'path' => request()->url(),
             'query' => request()->query(),
-        ]));
+        ]);
     }
 
     /**

@@ -2,7 +2,7 @@
 
 namespace App\Services\Documents;
 
-use App\Services\StoreSettingService;
+use App\Services\Settings\StoreSettingService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response as HttpResponse;
 

@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Reports;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ReportFilterRequest;
-use App\Models\Category;
-use App\Models\User;
+use App\Http\Requests\Reports\ReportFilterRequest;
+use App\Models\Catalog\Category;
+use App\Models\Users\User;
 use App\Services\Reports\ReportExportService;
 use App\Services\Reports\StockReportService;
 use Illuminate\Http\Response as HttpResponse;

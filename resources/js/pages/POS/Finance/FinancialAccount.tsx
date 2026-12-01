@@ -37,7 +37,7 @@ import { Plus, Search, X, MoreHorizontal, Pencil, Trash2, Wallet, Landmark, Smar
 import { toast } from 'react-toastify'
 import type { PageProps } from '@/types'
 import { useAuth } from '@/hooks/use-auth'
-import FinancialAccountController from '@/actions/App/Http/Controllers/FinancialAccountController'
+import FinancialAccountController from '@/actions/App/Http/Controllers/Finance/FinancialAccountController'
 import { DialogFinancialAccount } from './component/DialogFinancialAccount'
 
 export interface FinancialAccountRow {

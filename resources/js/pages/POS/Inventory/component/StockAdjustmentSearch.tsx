@@ -11,7 +11,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { ArrowDown, ArrowUp, Loader2, Search, X } from 'lucide-react'
-import StockAdjustmentController from '@/actions/App/Http/Controllers/StockAdjustmentController'
+import StockAdjustmentController from '@/actions/App/Http/Controllers/Inventory/StockAdjustmentController'
 
 export interface StockAdjustmentFilters {
     search?: string

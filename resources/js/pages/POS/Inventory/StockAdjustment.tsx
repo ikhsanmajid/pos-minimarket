@@ -17,7 +17,7 @@ import {
     TrendingDown,
 } from 'lucide-react'
 import type { PageProps } from '@/types'
-import StockAdjustmentController from '@/actions/App/Http/Controllers/StockAdjustmentController'
+import StockAdjustmentController from '@/actions/App/Http/Controllers/Inventory/StockAdjustmentController'
 import {
     StockAdjustmentSearch,
     type SelectOptionItem,

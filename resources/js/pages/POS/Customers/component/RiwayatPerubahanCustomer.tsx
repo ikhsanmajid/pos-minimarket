@@ -14,7 +14,7 @@ import { DataTable, type DataTableColumn } from '@/components/dataTable'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import { Eye, History, Loader2, RefreshCw } from 'lucide-react'
 import { cn, formatNumber } from '@/lib/utils'
-import CustomerController from '@/actions/App/Http/Controllers/CustomerController'
+import CustomerController from '@/actions/App/Http/Controllers/Loyalty/CustomerController'
 import type { CustomerRow } from '../Customer'
 
 export type CustomerActivity = {

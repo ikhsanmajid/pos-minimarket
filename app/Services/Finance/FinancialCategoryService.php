@@ -3,7 +3,7 @@
 namespace App\Services\Finance;
 
 use App\Enums\FinancialCategoryType;
-use App\Models\FinancialCategory;
+use App\Models\Finance\FinancialCategory;
 use App\Support\DocumentNumberGenerator;
 
 class FinancialCategoryService

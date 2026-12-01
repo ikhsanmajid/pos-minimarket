@@ -12,7 +12,7 @@ import { MoreHorizontal, Eye, Pencil, Trash2 } from 'lucide-react'
 import { DialogEditSupplier } from './DialogEditSupplier'
 import { DialogDeleteSupplier } from './DialogDeleteSupplier'
 import type { SupplierRow } from '../Supplier'
-import SupplierController from '@/actions/App/Http/Controllers/SupplierController'
+import SupplierController from '@/actions/App/Http/Controllers/Procurement/SupplierController'
 
 interface SupplierActionsCellProps {
     supplier: SupplierRow

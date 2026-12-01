@@ -10,17 +10,17 @@ use App\Enums\PurchaseOrderStatus;
 use App\Enums\ReceivingStatus;
 use App\Enums\TransactionStatus;
 use App\Enums\UserRoles;
-use App\Models\AccountPayable;
-use App\Models\CashierShift;
-use App\Models\Category;
-use App\Models\FinancialAccount;
-use App\Models\FinancialCategory;
-use App\Models\FinancialTransaction;
-use App\Models\Product;
-use App\Models\PurchaseOrder;
-use App\Models\Supplier;
-use App\Models\Transaction;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Finance\AccountPayable;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Finance\FinancialCategory;
+use App\Models\Finance\FinancialTransaction;
+use App\Models\Pos\Transaction;
+use App\Models\Procurement\PurchaseOrder;
+use App\Models\Procurement\Supplier;
+use App\Models\Shifts\CashierShift;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 it('computes accurate product stock summary across all non-deleted products regardless of pagination or filters', function () {

@@ -4,13 +4,13 @@ use App\Enums\PaymentStatus;
 use App\Enums\PurchaseOrderStatus;
 use App\Enums\ReceivingStatus;
 use App\Enums\UserRoles;
-use App\Models\AccountPayable;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\ProductUnit;
-use App\Models\PurchaseOrder;
-use App\Models\Supplier;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Catalog\ProductUnit;
+use App\Models\Finance\AccountPayable;
+use App\Models\Procurement\PurchaseOrder;
+use App\Models\Procurement\Supplier;
+use App\Models\Users\User;
 
 function makePoTestFixtures(): array
 {

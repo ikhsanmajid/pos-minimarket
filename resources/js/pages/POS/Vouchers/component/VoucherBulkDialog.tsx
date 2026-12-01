@@ -20,7 +20,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import VoucherController from '@/actions/App/Http/Controllers/VoucherController'
+import VoucherController from '@/actions/App/Http/Controllers/Promotions/VoucherController'
 
 interface OptionItem {
     value: string

@@ -14,7 +14,7 @@ import {
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Award, Loader2, Phone, Search, User, UserPlus, X } from 'lucide-react'
-import CustomerController from '@/actions/App/Http/Controllers/CustomerController'
+import CustomerController from '@/actions/App/Http/Controllers/Loyalty/CustomerController'
 import { formatNumber } from '@/lib/utils'
 import type { PosCustomerOption } from '@/types'
 import { getXsrfToken } from './posUtils'

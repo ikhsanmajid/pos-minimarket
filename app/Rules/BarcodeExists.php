@@ -2,7 +2,7 @@
 
 namespace App\Rules;
 
-use App\Models\Product;
+use App\Models\Catalog\Product;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;

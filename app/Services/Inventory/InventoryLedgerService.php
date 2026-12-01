@@ -3,8 +3,8 @@
 namespace App\Services\Inventory;
 
 use App\Enums\StockMovementType;
-use App\Models\Product;
-use App\Models\StockMovement;
+use App\Models\Catalog\Product;
+use App\Models\Inventory\StockMovement;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Validation\ValidationException;

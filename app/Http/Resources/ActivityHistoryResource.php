@@ -3,7 +3,7 @@
 namespace App\Http\Resources;
 
 use App\Enums\UserRoles;
-use App\Models\User;
+use App\Models\Users\User;
 use App\Services\Audit\ActivitySubjectRegistry;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;

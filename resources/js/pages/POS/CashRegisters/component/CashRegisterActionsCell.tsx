@@ -8,7 +8,7 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { MoreHorizontal, Pencil, Trash2 } from 'lucide-react'
-import CashRegisterController from '@/actions/App/Http/Controllers/CashRegisterController'
+import CashRegisterController from '@/actions/App/Http/Controllers/Shifts/CashRegisterController'
 import type { CashRegisterRow } from '../CashRegister'
 import { DialogEditCashRegister } from './DialogEditCashRegister'
 import { AlertDialogDeleteCashRegister } from './AlertDialogDeleteCashRegister'

@@ -21,7 +21,7 @@ import { Search, X, ArrowDownLeft, ArrowLeftRight, ArrowUpRight, Scale, Plus } f
 import { toast } from 'react-toastify'
 import type { PageProps } from '@/types'
 import { useAuth } from '@/hooks/use-auth'
-import FinancialTransactionController from '@/actions/App/Http/Controllers/FinancialTransactionController'
+import FinancialTransactionController from '@/actions/App/Http/Controllers/Finance/FinancialTransactionController'
 import {
     DialogAddFinancialTransaction,
     type ActiveFinancialAccountOption,

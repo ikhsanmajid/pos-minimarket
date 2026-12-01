@@ -22,7 +22,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { ShieldCheck, Tags } from 'lucide-react'
-import FinancialCategoryController from '@/actions/App/Http/Controllers/FinancialCategoryController'
+import FinancialCategoryController from '@/actions/App/Http/Controllers/Finance/FinancialCategoryController'
 import type { FinancialCategoryRow } from '../FinancialCategory'
 
 interface DialogFinancialCategoryProps {

@@ -6,16 +6,16 @@ use App\Enums\PaymentMethod;
 use App\Enums\StockMovementType;
 use App\Enums\TransactionStatus;
 use App\Enums\UserRoles;
-use App\Models\CashierShift;
-use App\Models\Category;
-use App\Models\FinancialAccount;
-use App\Models\Product;
-use App\Models\SalesReturn;
-use App\Models\StockMovement;
-use App\Models\Transaction;
-use App\Models\User;
-use App\Services\CashierShiftService;
-use App\Services\PosTransactionService;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Inventory\StockMovement;
+use App\Models\Pos\SalesReturn;
+use App\Models\Pos\Transaction;
+use App\Models\Shifts\CashierShift;
+use App\Models\Users\User;
+use App\Services\Pos\PosTransactionService;
+use App\Services\Shifts\CashierShiftService;
 use Spatie\Activitylog\Models\Activity;
 
 function seedCompletedPosTransaction(): array

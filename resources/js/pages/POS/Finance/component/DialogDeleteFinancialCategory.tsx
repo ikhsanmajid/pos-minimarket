@@ -10,7 +10,7 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import FinancialCategoryController from '@/actions/App/Http/Controllers/FinancialCategoryController'
+import FinancialCategoryController from '@/actions/App/Http/Controllers/Finance/FinancialCategoryController'
 import type { FinancialCategoryRow } from '../FinancialCategory'
 
 interface DialogDeleteFinancialCategoryProps {

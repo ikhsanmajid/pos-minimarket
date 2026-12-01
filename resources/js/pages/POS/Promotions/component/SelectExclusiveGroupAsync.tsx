@@ -4,7 +4,7 @@ import { useDebouncedCallback } from 'use-debounce'
 import type { SingleValue } from 'react-select'
 import { Plus } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import PromotionController from '@/actions/App/Http/Controllers/PromotionController'
+import PromotionController from '@/actions/App/Http/Controllers/Promotions/PromotionController'
 
 export interface ExclusiveGroupOption {
     value: string

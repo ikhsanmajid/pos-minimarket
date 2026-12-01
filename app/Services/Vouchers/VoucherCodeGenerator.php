@@ -2,7 +2,7 @@
 
 namespace App\Services\Vouchers;
 
-use App\Models\Voucher;
+use App\Models\Promotions\Voucher;
 use Illuminate\Support\Str;
 
 class VoucherCodeGenerator

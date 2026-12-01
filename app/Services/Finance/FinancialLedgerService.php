@@ -4,10 +4,10 @@ namespace App\Services\Finance;
 
 use App\Enums\FinancialAccountType;
 use App\Enums\FinancialTransactionType;
-use App\Models\FinancialAccount;
-use App\Models\FinancialCategory;
-use App\Models\FinancialTransaction;
-use App\Models\User;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Finance\FinancialCategory;
+use App\Models\Finance\FinancialTransaction;
+use App\Models\Users\User;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 

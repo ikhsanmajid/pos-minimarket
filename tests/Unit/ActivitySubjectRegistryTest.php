@@ -1,8 +1,8 @@
 <?php
 
 use App\Enums\ActivityLogCategory;
-use App\Models\AppliedPromotion;
-use App\Models\PurchaseReturn;
+use App\Models\Procurement\PurchaseReturn;
+use App\Models\Promotions\AppliedPromotion;
 use App\Services\Audit\ActivitySubjectRegistry;
 
 test('categoryForSubject maps all registered models including PurchaseReturn and AppliedPromotion', function (): void {

@@ -21,7 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import { update } from '@/actions/App/Http/Controllers/UserController'
+import { update } from '@/actions/App/Http/Controllers/Users/UserController'
 import { ShieldAlert, UserCog, Check } from 'lucide-react'
 import type { RoleOption, UserRow } from '../Users'
 

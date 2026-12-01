@@ -48,8 +48,8 @@ import { ReceiveGoodsDialog, type ReceiveItemInput } from './component/ReceiveGo
 import { RecordPaymentDialog } from './component/RecordPaymentDialog'
 import { RejectPurchaseOrderDialog } from './component/RejectPurchaseOrderDialog'
 import GoodsReceiptController from '@/actions/App/Http/Controllers/Procurement/GoodsReceiptController'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
 import {
     nrbSettlementBadgeConfig,
     nrbStatusBadgeConfig,

@@ -9,14 +9,14 @@ use App\Enums\StockAdjustmentReason;
 use App\Enums\StockAdjustmentStatus;
 use App\Enums\StockAdjustmentType;
 use App\Enums\UserRoles;
-use App\Models\AccountPayable;
-use App\Models\Category;
-use App\Models\FinancialAccount;
-use App\Models\Product;
-use App\Models\PurchaseOrder;
-use App\Models\StockAdjustment;
-use App\Models\Supplier;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Finance\AccountPayable;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Inventory\StockAdjustment;
+use App\Models\Procurement\PurchaseOrder;
+use App\Models\Procurement\Supplier;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 function createRoleUser(UserRoles $role, string $prefix): User

@@ -3,10 +3,10 @@
 namespace App\Http\Controllers\Reports;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ReportFilterRequest;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\User;
+use App\Http\Requests\Reports\ReportFilterRequest;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Users\User;
 use App\Services\Reports\ProfitLossReportService;
 use App\Services\Reports\ReportExportService;
 use Illuminate\Http\Response as HttpResponse;

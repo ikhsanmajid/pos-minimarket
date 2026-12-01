@@ -3,7 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\CustomerTier;
-use App\Models\Customer;
+use App\Models\Loyalty\Customer;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**

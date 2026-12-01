@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\UserRoles;
-use App\Models\User;
+use App\Models\Users\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 

@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/select'
 import { AlertTriangle, ArrowDownLeft, ArrowUpRight, Receipt } from 'lucide-react'
 import { formatRupiah } from '@/lib/utils'
-import FinancialTransactionController from '@/actions/App/Http/Controllers/FinancialTransactionController'
+import FinancialTransactionController from '@/actions/App/Http/Controllers/Finance/FinancialTransactionController'
 
 export interface ActiveFinancialAccountOption {
     id: number

@@ -19,7 +19,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { ArrowDownToLine, ArrowUpFromLine, Landmark, Loader2, ShieldCheck } from 'lucide-react'
-import CashierShiftController from '@/actions/App/Http/Controllers/CashierShiftController'
+import CashierShiftController from '@/actions/App/Http/Controllers/Shifts/CashierShiftController'
 import {
     formatRupiah,
     type FinancialAccountSelectOption,

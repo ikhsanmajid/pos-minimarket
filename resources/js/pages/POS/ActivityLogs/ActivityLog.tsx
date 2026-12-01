@@ -8,7 +8,7 @@ import { Eye } from 'lucide-react'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import type { PageProps } from '@/types'
 import { roleBadgeClass } from '../Users/Users'
-import { index } from '@/actions/App/Http/Controllers/ActivityLogController'
+import { index } from '@/actions/App/Http/Controllers/Audit/ActivityLogController'
 import ActivityLogSearch, {
     type ActivityFilters,
     type LogNameOption,

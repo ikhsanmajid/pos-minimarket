@@ -12,7 +12,7 @@ import { MoreHorizontal, Eye, Pencil, Trash2 } from 'lucide-react'
 import { DialogEditCustomer } from './DialogEditCustomer'
 import { DialogDeleteCustomer } from './DialogDeleteCustomer'
 import type { CustomerRow } from '../Customer'
-import CustomerController from '@/actions/App/Http/Controllers/CustomerController'
+import CustomerController from '@/actions/App/Http/Controllers/Loyalty/CustomerController'
 
 interface CustomerActionsCellProps {
     customer: CustomerRow

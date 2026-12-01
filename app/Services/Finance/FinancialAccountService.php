@@ -2,7 +2,7 @@
 
 namespace App\Services\Finance;
 
-use App\Models\FinancialAccount;
+use App\Models\Finance\FinancialAccount;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 

@@ -2,8 +2,8 @@
 
 namespace App\Services\Catalog;
 
-use App\Models\Product;
-use App\Models\ProductUnit;
+use App\Models\Catalog\Product;
+use App\Models\Catalog\ProductUnit;
 use App\Support\Query\TableQueryBuilder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 

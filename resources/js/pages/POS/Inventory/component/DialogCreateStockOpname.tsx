@@ -19,7 +19,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { EyeOff, Loader2 } from 'lucide-react'
-import StockOpnameController from '@/actions/App/Http/Controllers/StockOpnameController'
+import StockOpnameController from '@/actions/App/Http/Controllers/Inventory/StockOpnameController'
 
 interface DialogCreateStockOpnameProps {
     open: boolean

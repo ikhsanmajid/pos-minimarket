@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { Loader2, PlayCircle, Banknote, Monitor, AlertCircle } from 'lucide-react'
-import CashierShiftController from '@/actions/App/Http/Controllers/CashierShiftController'
+import CashierShiftController from '@/actions/App/Http/Controllers/Shifts/CashierShiftController'
 import cashRegistersRoutes from '@/routes/pos/cash-registers'
 import { formatRupiah } from './shiftUtils'
 

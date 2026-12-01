@@ -23,7 +23,7 @@ import { cn, formatRupiah } from '@/lib/utils'
 import SelectProductAsync, {
     type ProductOption,
 } from '@/pages/POS/PurchaseOrders/component/SelectProductAsync'
-import StockAdjustmentController from '@/actions/App/Http/Controllers/StockAdjustmentController'
+import StockAdjustmentController from '@/actions/App/Http/Controllers/Inventory/StockAdjustmentController'
 import type { SelectOptionItem } from './StockAdjustmentSearch'
 
 interface DialogAddStockAdjustmentProps {

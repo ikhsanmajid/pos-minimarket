@@ -2,9 +2,9 @@
 
 use App\Enums\ActivityLogCategory;
 use App\Enums\UserRoles;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Activitylog\Models\Activity;
 

@@ -23,7 +23,7 @@ import {
 } from '@/components/ui/select'
 import { Upload, Package, X } from 'lucide-react'
 import { toast } from 'react-toastify'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 import { ProductUnitsSection, type ProductUnitFormRow } from './ProductUnitsSection'
 import type { Category, Product, ProductUnit } from '../Product'
 

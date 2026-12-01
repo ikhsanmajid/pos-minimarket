@@ -2,8 +2,8 @@
 
 namespace App\Rules;
 
-use App\Models\Product;
-use App\Models\ProductUnit;
+use App\Models\Catalog\Product;
+use App\Models\Catalog\ProductUnit;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;

@@ -3,12 +3,12 @@
 namespace App\Http\Controllers\Procurement;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\ReceivePurchaseOrderRequest;
-use App\Models\PurchaseOrder;
-use App\Models\PurchaseOrderReceipt;
-use App\Models\User;
+use App\Http\Requests\Procurement\ReceivePurchaseOrderRequest;
+use App\Models\Procurement\PurchaseOrder;
+use App\Models\Procurement\PurchaseOrderReceipt;
+use App\Models\Users\User;
 use App\Services\Documents\DocumentPdfService;
-use App\Services\GoodsReceiptService;
+use App\Services\Procurement\GoodsReceiptService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Gate;

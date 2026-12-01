@@ -3,13 +3,13 @@
 namespace App\Services\Pos;
 
 use App\Enums\UserRoles;
-use App\Models\CashierShift;
-use App\Models\HeldTransaction;
-use App\Models\Product;
-use App\Models\ProductUnit;
-use App\Models\User;
-use App\Services\CashierShiftService;
+use App\Models\Catalog\Product;
+use App\Models\Catalog\ProductUnit;
+use App\Models\Pos\HeldTransaction;
+use App\Models\Shifts\CashierShift;
+use App\Models\Users\User;
 use App\Services\Catalog\PosProductLookupService;
+use App\Services\Shifts\CashierShiftService;
 use App\Support\DocumentNumberGenerator;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Facades\DB;

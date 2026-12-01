@@ -3,8 +3,8 @@
 namespace App\Http\Middleware;
 
 use App\Enums\UserRoles;
-use App\Services\CashierShiftService;
-use App\Services\StoreSettingService;
+use App\Services\Settings\StoreSettingService;
+use App\Services\Shifts\CashierShiftService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
