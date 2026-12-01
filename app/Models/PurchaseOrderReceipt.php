@@ -88,4 +88,10 @@ class PurchaseOrderReceipt extends Model
     {
         return $this->morphMany(StockMovement::class, 'reference');
     }
+
+    /** @return HasMany<PurchaseReturn, $this> */
+    public function purchaseReturns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class)->latest('id');
+    }
 }

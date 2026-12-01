@@ -40,6 +40,7 @@ import {
     ClipboardList,
     Wallet,
     AlertTriangle,
+    PackageMinus,
 } from 'lucide-react'
 import { toast } from 'react-toastify'
 import { useAuth } from '@/hooks/use-auth'
@@ -47,6 +48,11 @@ import { ReceiveGoodsDialog, type ReceiveItemInput } from './component/ReceiveGo
 import { RecordPaymentDialog } from './component/RecordPaymentDialog'
 import { RejectPurchaseOrderDialog } from './component/RejectPurchaseOrderDialog'
 import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
+import {
+    nrbSettlementBadgeConfig,
+    nrbStatusBadgeConfig,
+} from '../PurchaseReturns/component/purchaseReturnUtils'
 import {
     formatRupiah,
     poStatusBadgeConfig,
@@ -184,6 +190,22 @@ interface DetailPOPageProps {
         items: ItemDetail[]
         receipts: ReceiptDetail[]
         account_payable: AccountPayableDetail | null
+        purchase_returns?: {
+            id: number
+            return_number: string
+            receipt_number: string
+            status: string
+            status_label: string
+            settlement_type: string
+            settlement_type_label: string
+            reason: string
+            reason_label: string
+            items_count: number
+            total_return_amount: number
+            creator_name: string
+            created_at: string
+            completed_at: string | null
+        }[]
     }
     permissions: {
         canEdit: boolean
@@ -196,6 +218,7 @@ interface DetailPOPageProps {
         canCloseRemaining: boolean
         canRecordPayment: boolean
         canCancel: boolean
+        canCreateReturn?: boolean
     }
     financialAccounts: FinancialAccountOption[]
     paymentMethods: SelectOptionItem[]
@@ -402,6 +425,24 @@ export function DetailPurchaseOrder({
                         </Button>
                     )}
 
+                    {permissions.canCreateReturn && (
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            render={
+                                <Link
+                                    href={PurchaseReturnController.create.url({
+                                        query: { purchase_order_id: purchaseOrder.id },
+                                    })}
+                                    className="flex items-center gap-1.5 text-xs border-rose-300 text-rose-700 hover:bg-rose-50 dark:border-rose-800 dark:text-rose-300 dark:hover:bg-rose-950/40"
+                                >
+                                    <PackageMinus className="h-3.5 w-3.5" />
+                                    Buat Retur (NRB)
+                                </Link>
+                            }
+                        />
+                    )}
+
                     <Button
                         variant="outline"
                         size="sm"
@@ -506,6 +547,13 @@ export function DetailPurchaseOrder({
                                 {purchaseOrder.account_payable.payments.length}
                             </Badge>
                         )}
+                    </TabsTrigger>
+                    <TabsTrigger value="returns" className="gap-2 pb-2.5 shrink-0">
+                        <PackageMinus className="h-4 w-4" />
+                        Retur Pembelian (NRB)
+                        <Badge variant="secondary" className="px-1.5 py-0 text-[10px] font-mono">
+                            {purchaseOrder.purchase_returns?.length ?? 0}
+                        </Badge>
                     </TabsTrigger>
                     <TabsTrigger value="history" className="gap-2 pb-2.5 shrink-0">
                         <History className="h-4 w-4" />
@@ -943,6 +991,126 @@ export function DetailPurchaseOrder({
                             </Card>
                         </>
                     )}
+                </TabsContent>
+
+                {/* TAB: RETUR PEMBELIAN (NRB) */}
+                <TabsContent value="returns" className="m-0 focus-visible:outline-none">
+                    <Card>
+                        <CardHeader className="pb-3 flex flex-row items-center justify-between gap-2">
+                            <div>
+                                <CardTitle className="text-base">Nota Retur Barang (NRB)</CardTitle>
+                                <CardDescription>
+                                    Daftar retur pembelian yang terhubung ke penerimaan (LPB) pada PO ini.
+                                </CardDescription>
+                            </div>
+                            {permissions.canCreateReturn && (
+                                <Button
+                                    size="sm"
+                                    variant="outline"
+                                    render={
+                                        <Link
+                                            href={PurchaseReturnController.create.url({
+                                                query: { purchase_order_id: purchaseOrder.id },
+                                            })}
+                                            className="flex items-center gap-1.5 text-xs"
+                                        >
+                                            <PackageMinus className="h-3.5 w-3.5" />
+                                            Buat NRB Baru
+                                        </Link>
+                                    }
+                                />
+                            )}
+                        </CardHeader>
+                        <CardContent>
+                            {!purchaseOrder.purchase_returns || purchaseOrder.purchase_returns.length === 0 ? (
+                                <p className="text-xs text-muted-foreground text-center py-6">
+                                    Belum ada Nota Retur Barang (NRB) untuk Purchase Order ini.
+                                </p>
+                            ) : (
+                                <div className="overflow-x-auto rounded-lg border">
+                                    <table className="w-full text-xs">
+                                        <thead className="bg-muted/60 text-muted-foreground border-b">
+                                            <tr>
+                                                <th className="p-3 text-left font-medium">No. NRB</th>
+                                                <th className="p-3 text-left font-medium">Ref. LPB</th>
+                                                <th className="p-3 text-left font-medium">Alasan</th>
+                                                <th className="p-3 text-left font-medium">Penyelesaian</th>
+                                                <th className="p-3 text-left font-medium">Status</th>
+                                                <th className="p-3 text-right font-medium">Nilai Retur</th>
+                                                <th className="p-3 text-right font-medium">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y">
+                                            {purchaseOrder.purchase_returns.map((ret) => {
+                                                const stCfg = nrbStatusBadgeConfig[ret.status] ?? {
+                                                    label: ret.status_label,
+                                                    className: '',
+                                                }
+                                                const setCfg = nrbSettlementBadgeConfig[ret.settlement_type] ?? {
+                                                    label: ret.settlement_type_label,
+                                                    className: '',
+                                                }
+                                                return (
+                                                    <tr key={ret.id}>
+                                                        <td className="p-3">
+                                                            <Link
+                                                                href={PurchaseReturnController.show.url(ret.id)}
+                                                                className="font-mono font-bold text-primary hover:underline block"
+                                                            >
+                                                                {ret.return_number}
+                                                            </Link>
+                                                            <span className="text-[11px] text-muted-foreground">
+                                                                {ret.created_at} • {ret.items_count} item
+                                                            </span>
+                                                        </td>
+                                                        <td className="p-3 font-mono">{ret.receipt_number}</td>
+                                                        <td className="p-3">{ret.reason_label}</td>
+                                                        <td className="p-3">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className={`text-[10px] ${setCfg.className}`}
+                                                            >
+                                                                {setCfg.label}
+                                                            </Badge>
+                                                        </td>
+                                                        <td className="p-3">
+                                                            <Badge
+                                                                variant="outline"
+                                                                className={`text-[10px] ${stCfg.className}`}
+                                                            >
+                                                                {stCfg.label}
+                                                            </Badge>
+                                                        </td>
+                                                        <td className="p-3 text-right font-mono font-bold">
+                                                            {formatRupiah(ret.total_return_amount)}
+                                                        </td>
+                                                        <td className="p-3 text-right">
+                                                            <div className="flex items-center justify-end gap-2">
+                                                                <Link
+                                                                    href={PurchaseReturnController.show.url(ret.id)}
+                                                                    className="text-primary hover:underline font-medium"
+                                                                >
+                                                                    Detail
+                                                                </Link>
+                                                                <a
+                                                                    href={PurchaseReturnController.printPdf.url(ret.id)}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="text-muted-foreground hover:text-foreground"
+                                                                >
+                                                                    PDF
+                                                                </a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                )
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
+                        </CardContent>
+                    </Card>
                 </TabsContent>
 
                 {/* TAB 5: LOG AKTIVITAS */}

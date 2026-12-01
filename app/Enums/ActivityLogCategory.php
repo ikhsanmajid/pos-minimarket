@@ -7,15 +7,18 @@ use App\Models\CashRegister;
 use App\Models\CashierShift;
 use App\Models\Category;
 use App\Models\Customer;
+use App\Models\CustomerPointLedger;
 use App\Models\FinancialAccount;
 use App\Models\FinancialCategory;
 use App\Models\FinancialTransaction;
 use App\Models\PayablePayment;
 use App\Models\Product;
+use App\Models\ProductMemberPrice;
 use App\Models\ProductPriceTier;
 use App\Models\Promotion;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderReceipt;
+use App\Models\PurchaseReturn;
 use App\Models\SalesReturn;
 use App\Models\ShiftCashMovement;
 use App\Models\StockAdjustment;
@@ -151,7 +154,10 @@ enum ActivityLogCategory: string
             return self::CashierShift;
         }
 
-        if ($baseName === class_basename(PurchaseOrderReceipt::class)) {
+        if (in_array($baseName, [
+            class_basename(PurchaseOrderReceipt::class),
+            class_basename(PurchaseReturn::class),
+        ], true)) {
             return self::PurchaseOrder;
         }
 
@@ -163,8 +169,16 @@ enum ActivityLogCategory: string
         }
 
         if (in_array($baseName, [
+            class_basename(Customer::class),
+            class_basename(CustomerPointLedger::class),
+        ], true)) {
+            return self::Customer;
+        }
+
+        if (in_array($baseName, [
             class_basename(Promotion::class),
             class_basename(ProductPriceTier::class),
+            class_basename(ProductMemberPrice::class),
             class_basename(Voucher::class),
             class_basename(VoucherRedemption::class),
         ], true)) {

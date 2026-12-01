@@ -17,6 +17,7 @@ use App\Models\FinancialCategory;
 use App\Models\FinancialTransaction;
 use App\Models\PayablePayment;
 use App\Models\PurchaseOrder;
+use App\Models\PurchaseReturn;
 use App\Models\SalesReturn;
 use App\Models\ShiftCashMovement;
 use App\Models\Transaction;
@@ -34,6 +35,7 @@ class FinanceService
      */
     public const array AUTO_SYSTEM_CATEGORY_CODES = [
         'INC-SALES',
+        'INC-PURCHASE-RETURN',
         'EXP-PO',
         'EXP-REFUND',
     ];
@@ -1109,6 +1111,172 @@ class FinanceService
             actor: $actor,
             allowNegativeBalance: $account->code === 'KAS-001' || $account->type === FinancialAccountType::Cash
         );
+    }
+
+    /**
+     * Memotong sisa hutang dagang (AccountPayable) saat Nota Retur Barang (NRB) diselesaikan dengan metode `reduce_payable`.
+     */
+    public function deductPayableForPurchaseReturn(PurchaseReturn $purchaseReturn, User $actor): AccountPayable
+    {
+        /** @var AccountPayable|null $lockedPayable */
+        $lockedPayable = AccountPayable::query()
+            ->where('purchase_order_id', $purchaseReturn->purchase_order_id)
+            ->lockForUpdate()
+            ->first();
+
+        if (! $lockedPayable instanceof AccountPayable) {
+            throw ValidationException::withMessages([
+                'settlement_type' => 'PO ini belum memiliki catatan hutang dagang (Account Payable) yang dapat dipotong.',
+            ]);
+        }
+
+        /** @var PurchaseOrder $lockedPo */
+        $lockedPo = PurchaseOrder::query()
+            ->where('id', $purchaseReturn->purchase_order_id)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $deductAmount = round((float) $purchaseReturn->total_return_amount, 2);
+        $remainingBefore = round((float) $lockedPayable->remaining_amount, 2);
+
+        if ($deductAmount <= 0) {
+            throw ValidationException::withMessages([
+                'items' => 'Total nilai retur harus lebih besar dari 0.',
+            ]);
+        }
+
+        if ($deductAmount > $remainingBefore) {
+            throw ValidationException::withMessages([
+                'settlement_type' => sprintf(
+                    'Nilai retur (Rp %s) melebihi sisa hutang PO (Rp %s). Gunakan metode Pengembalian Dana atau Kredit Supplier.',
+                    number_format($deductAmount, 0, ',', '.'),
+                    number_format($remainingBefore, 0, ',', '.')
+                ),
+            ]);
+        }
+
+        $oldPaymentStatus = $lockedPo->payment_status?->value ?? PaymentStatus::Unpaid->value;
+        $paidAmount = round((float) $lockedPayable->paid_amount, 2);
+        $newTotalAmount = max($paidAmount, round((float) $lockedPayable->total_amount - $deductAmount, 2));
+        $newRemaining = max(0.0, round($newTotalAmount - $paidAmount, 2));
+        $newStatus = $this->resolvePaymentStatus($newTotalAmount, $paidAmount);
+
+        $lockedPayable->total_amount = $newTotalAmount;
+        $lockedPayable->remaining_amount = $newRemaining;
+        $lockedPayable->status = $newStatus;
+        $lockedPayable->save();
+
+        if ($lockedPo->payment_status !== $newStatus) {
+            $lockedPo->payment_status = $newStatus;
+            $lockedPo->save();
+        }
+
+        activity(ActivityLogCategory::Finance->value)
+            ->event('updated')
+            ->performedOn($lockedPayable)
+            ->causedBy($actor)
+            ->withProperties([
+                'payable_number' => $lockedPayable->payable_number,
+                'po_number' => $lockedPo->po_number,
+                'return_number' => $purchaseReturn->return_number,
+                'payable_deducted_amount' => $deductAmount,
+                'old_remaining_amount' => $remainingBefore,
+                'new_remaining_amount' => $newRemaining,
+                'old_payment_status' => $oldPaymentStatus,
+                'new_payment_status' => $newStatus->value,
+            ])
+            ->log(sprintf(
+                'Hutang %s dipotong sebesar Rp %s dari NRB %s (Sisa: Rp %s, Status: %s).',
+                $lockedPayable->payable_number,
+                number_format($deductAmount, 0, ',', '.'),
+                $purchaseReturn->return_number,
+                number_format($newRemaining, 0, ',', '.'),
+                $newStatus->label()
+            ));
+
+        return $lockedPayable->refresh();
+    }
+
+    /**
+     * Mencatat pengembalian dana tunai/transfer dari supplier ke FinancialAccount saat NRB selesai dengan metode `cash_refund`.
+     */
+    public function recordPurchaseReturnRefund(PurchaseReturn $purchaseReturn, User $actor): FinancialTransaction
+    {
+        if ($purchaseReturn->financial_account_id === null) {
+            throw ValidationException::withMessages([
+                'financial_account_id' => 'Pilih akun kas/bank tujuan untuk pengembalian dana retur pembelian.',
+            ]);
+        }
+
+        /** @var FinancialAccount|null $account */
+        $account = FinancialAccount::query()
+            ->where('id', $purchaseReturn->financial_account_id)
+            ->where('is_active', true)
+            ->lockForUpdate()
+            ->first();
+
+        if (! $account instanceof FinancialAccount) {
+            throw ValidationException::withMessages([
+                'financial_account_id' => 'Akun keuangan tujuan tidak ditemukan atau sedang nonaktif.',
+            ]);
+        }
+
+        $amount = round((float) $purchaseReturn->total_return_amount, 2);
+        if ($amount <= 0) {
+            throw ValidationException::withMessages([
+                'items' => 'Nominal pengembalian dana harus lebih besar dari 0.',
+            ]);
+        }
+
+        $category = FinancialCategory::firstOrCreate(
+            ['code' => 'INC-PURCHASE-RETURN'],
+            [
+                'name' => 'Pengembalian Dana Retur Pembelian',
+                'type' => FinancialCategoryType::Income,
+                'is_system' => true,
+                'is_active' => true,
+                'description' => 'Pemasukan dari pengembalian dana supplier atas Nota Retur Barang (NRB).',
+            ]
+        );
+
+        $balanceBefore = round((float) $account->current_balance, 2);
+        $tx = $this->postFinancialMutation(
+            account: $account,
+            category: $category,
+            type: FinancialTransactionType::In,
+            amount: $amount,
+            referenceType: PurchaseReturn::class,
+            referenceId: $purchaseReturn->id,
+            description: sprintf(
+                'Pengembalian dana NRB %s (%s - %s)',
+                $purchaseReturn->return_number,
+                $purchaseReturn->purchaseOrder?->po_number ?? '-',
+                $purchaseReturn->supplier?->name ?? 'Supplier'
+            ),
+            actor: $actor,
+            allowNegativeBalance: false
+        );
+
+        activity(ActivityLogCategory::Finance->value)
+            ->event('created')
+            ->performedOn($account)
+            ->causedBy($actor)
+            ->withProperties([
+                'return_number' => $purchaseReturn->return_number,
+                'po_number' => $purchaseReturn->purchaseOrder?->po_number,
+                'financial_account' => $account->name,
+                'refunded_amount' => $amount,
+                'old_balance' => $balanceBefore,
+                'new_balance' => round((float) $account->current_balance, 2),
+            ])
+            ->log(sprintf(
+                'Pengembalian dana NRB %s sebesar Rp %s masuk ke akun %s.',
+                $purchaseReturn->return_number,
+                number_format($amount, 0, ',', '.'),
+                $account->name
+            ));
+
+        return $tx;
     }
 
     private function resolveLockedCashAccount(?int $accountId, bool $preferSafe): ?FinancialAccount

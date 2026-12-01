@@ -11,6 +11,7 @@ enum StockMovementType: string
     case SaleReturn = 'sale_return';
     case AdjustmentIn = 'adjustment_in';
     case AdjustmentOut = 'adjustment_out';
+    case PurchaseReturn = 'purchase_return';
     case PurchaseReturnOut = 'purchase_return_out';
     case SaleReturnIn = 'sale_return_in';
     case Opname = 'opname';
@@ -24,7 +25,7 @@ enum StockMovementType: string
             self::SaleReturn, self::SaleReturnIn => 'Retur Penjualan',
             self::AdjustmentIn => 'Penyesuaian Masuk',
             self::AdjustmentOut => 'Penyesuaian Keluar',
-            self::PurchaseReturnOut => 'Retur Pembelian',
+            self::PurchaseReturn, self::PurchaseReturnOut => 'Retur Pembelian',
             self::Opname => 'Stock Opname',
         };
     }

@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Table('purchase_order_receipt_items')]
 #[Fillable([
@@ -50,5 +51,11 @@ class PurchaseOrderReceiptItem extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class)->withTrashed();
+    }
+
+    /** @return HasMany<PurchaseReturnItem, $this> */
+    public function returnItems(): HasMany
+    {
+        return $this->hasMany(PurchaseReturnItem::class, 'purchase_order_receipt_item_id');
     }
 }

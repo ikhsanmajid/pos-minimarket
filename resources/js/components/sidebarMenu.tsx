@@ -18,10 +18,12 @@ import categories from "@/routes/pos/categories"
 import customers from "@/routes/pos/customers"
 import dashboard from "@/routes/pos/dashboard"
 import purchaseOrders from "@/routes/pos/purchase-orders"
+import purchaseReturns from "@/routes/pos/purchase-returns"
 import suppliers from "@/routes/pos/suppliers"
 import financeAccounts from "@/routes/pos/finance/accounts"
 import financeCategories from "@/routes/pos/finance/categories"
 import financePayables from "@/routes/pos/finance/payables"
+import financeSupplierClaims from "@/routes/pos/finance/supplier-claims"
 import financeTransactions from "@/routes/pos/finance/transactions"
 import shifts from "@/routes/pos/shifts"
 import cashRegisters from "@/routes/pos/cash-registers"
@@ -162,12 +164,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             title: "Pengadaan / PO",
             url: "#",
             icon: <Truck />,
-            isActive: url.startsWith('/pos/purchase-orders') || url.startsWith('/pos/suppliers'),
+            isActive: url.startsWith('/pos/purchase-orders') || url.startsWith('/pos/purchase-returns') || url.startsWith('/pos/suppliers'),
             roles: ['admin', 'warehouse', 'supervisor'],
             items: [
                 {
                     title: "Purchase Orders",
                     url: purchaseOrders.index.url(),
+                    roles: ['admin', 'warehouse', 'supervisor'],
+                },
+                {
+                    title: "Retur Pembelian (NRB)",
+                    url: purchaseReturns.index.url(),
                     roles: ['admin', 'warehouse', 'supervisor'],
                 },
                 {
@@ -197,6 +204,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 {
                     title: "Hutang Dagang",
                     url: financePayables.index.url(),
+                    roles: ['admin'],
+                },
+                {
+                    title: "Klaim Promo Supplier",
+                    url: financeSupplierClaims.index.url(),
                     roles: ['admin'],
                 },
                 {
