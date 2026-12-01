@@ -218,25 +218,25 @@ export function PaymentDialog({
         const payload =
             mode === 'single'
                 ? [
-                      {
-                          payment_method: singleMethod,
-                          amount: Math.max(0, Number(singleAmount) || 0),
-                          card_bin: singleMethod !== 'cash' && singleCardBin.trim() ? singleCardBin.trim() : null,
-                          reference_number:
-                              singleMethod !== 'cash' && singleReference.trim() ? singleReference.trim() : null,
-                      },
-                  ]
+                    {
+                        payment_method: singleMethod,
+                        amount: Math.max(0, Number(singleAmount) || 0),
+                        card_bin: singleMethod !== 'cash' && singleCardBin.trim() ? singleCardBin.trim() : null,
+                        reference_number:
+                            singleMethod !== 'cash' && singleReference.trim() ? singleReference.trim() : null,
+                    },
+                ]
                 : splitRows
-                      .filter((r) => (Number(r.amount) || 0) > 0)
-                      .map((r) => ({
-                          payment_method: r.payment_method,
-                          amount: Math.max(0, Number(r.amount) || 0),
-                          card_bin: r.payment_method !== 'cash' && r.card_bin.trim() ? r.card_bin.trim() : null,
-                          reference_number:
-                              r.payment_method !== 'cash' && r.reference_number.trim()
-                                  ? r.reference_number.trim()
-                                  : null,
-                      }))
+                    .filter((r) => (Number(r.amount) || 0) > 0)
+                    .map((r) => ({
+                        payment_method: r.payment_method,
+                        amount: Math.max(0, Number(r.amount) || 0),
+                        card_bin: r.payment_method !== 'cash' && r.card_bin.trim() ? r.card_bin.trim() : null,
+                        reference_number:
+                            r.payment_method !== 'cash' && r.reference_number.trim()
+                                ? r.reference_number.trim()
+                                : null,
+                    }))
 
         if (payload.length === 0) {
             setPreviewGrandTotal(null)
@@ -431,11 +431,10 @@ export function PaymentDialog({
                             <button
                                 type="button"
                                 onClick={() => setMode('single')}
-                                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                                    mode === 'single'
-                                        ? 'bg-background text-foreground shadow-xs'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
+                                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${mode === 'single'
+                                    ? 'bg-background text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground'
+                                    }`}
                             >
                                 <Banknote className="h-3.5 w-3.5" />
                                 Bayar Tunggal
@@ -443,11 +442,10 @@ export function PaymentDialog({
                             <button
                                 type="button"
                                 onClick={() => setMode('split')}
-                                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
-                                    mode === 'split'
-                                        ? 'bg-background text-foreground shadow-xs'
-                                        : 'text-muted-foreground hover:text-foreground'
-                                }`}
+                                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${mode === 'split'
+                                    ? 'bg-background text-foreground shadow-xs'
+                                    : 'text-muted-foreground hover:text-foreground'
+                                    }`}
                             >
                                 <Split className="h-3.5 w-3.5" />
                                 Split Payment

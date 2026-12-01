@@ -18,6 +18,7 @@ use App\Http\Controllers\ProductPriceTierController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PurchaseOrderController;
+use App\Http\Controllers\PurchaseReturnController;
 use App\Http\Controllers\Reports\ReportController;
 use App\Http\Controllers\SalesReturnController;
 use App\Http\Controllers\StockAdjustmentController;
@@ -163,6 +164,18 @@ Route::middleware('auth')->group(function () {
             Route::post('/{purchaseOrder}/payments', [PurchaseOrderController::class, 'recordPayment'])->name('payments.store');
             Route::post('/{purchaseOrder}/close-remaining', [PurchaseOrderController::class, 'closeRemaining'])->name('close-remaining');
             Route::post('/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->name('cancel');
+        });
+
+        // Retur Pembelian ke Supplier (Nota Retur Barang / NRB)
+        Route::prefix('/purchase-returns')->name('purchase-returns.')->group(function () {
+            Route::get('/', [PurchaseReturnController::class, 'index'])->name('index');
+            Route::get('/search-receipts', [PurchaseReturnController::class, 'searchReceipts'])->name('search-receipts');
+            Route::get('/create', [PurchaseReturnController::class, 'create'])->name('create');
+            Route::post('/', [PurchaseReturnController::class, 'store'])->name('store');
+            Route::get('/{purchaseReturn}', [PurchaseReturnController::class, 'show'])->name('show');
+            Route::post('/{purchaseReturn}/approve', [PurchaseReturnController::class, 'approve'])->name('approve');
+            Route::post('/{purchaseReturn}/cancel', [PurchaseReturnController::class, 'cancel'])->name('cancel');
+            Route::get('/{purchaseReturn}/pdf', [PurchaseReturnController::class, 'printPdf'])->name('pdf');
         });
 
         // Keuangan (Fondasi Finance)

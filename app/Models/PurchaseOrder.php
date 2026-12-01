@@ -237,4 +237,10 @@ class PurchaseOrder extends Model
     {
         return $this->hasOne(AccountPayable::class);
     }
+
+    /** @return HasMany<PurchaseReturn, $this> */
+    public function purchaseReturns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class)->latest('id');
+    }
 }

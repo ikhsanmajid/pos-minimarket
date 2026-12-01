@@ -22,6 +22,7 @@ use Spatie\Activitylog\Support\LogOptions;
     'city',
     'npwp',
     'payment_term_days',
+    'credit_balance',
     'bank_name',
     'bank_account_number',
     'bank_account_name',
@@ -37,6 +38,7 @@ class Supplier extends Model
         return [
             'is_active' => 'boolean',
             'payment_term_days' => 'integer',
+            'credit_balance' => 'decimal:2',
         ];
     }
 
@@ -89,5 +91,11 @@ class Supplier extends Model
     public function accountPayables(): HasMany
     {
         return $this->hasMany(AccountPayable::class);
+    }
+
+    /** @return HasMany<PurchaseReturn, $this> */
+    public function purchaseReturns(): HasMany
+    {
+        return $this->hasMany(PurchaseReturn::class)->latest('id');
     }
 }

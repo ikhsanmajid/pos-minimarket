@@ -17,6 +17,7 @@ use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderReceipt;
+use App\Models\PurchaseReturn;
 use App\Models\Supplier;
 use App\Services\FinanceService;
 use App\Services\GoodsReceiptService;
@@ -266,6 +267,7 @@ class PurchaseOrderController extends Controller
             'items.product.category',
             'receipts.receivedBy',
             'receipts.items.product',
+            'purchaseReturns' => fn ($query) => $query->with(['creator:id,name', 'receipt:id,receipt_number'])->withCount('items')->latest('id'),
             'accountPayable.payments.financialAccount',
             'accountPayable.payments.paidBy',
         ]);
@@ -440,6 +442,22 @@ class PurchaseOrderController extends Controller
                         'created_at' => $pay->created_at?->format('d M Y H:i'),
                     ]),
                 ] : null,
+                'purchase_returns' => $purchaseOrder->purchaseReturns->map(fn (PurchaseReturn $ret) => [
+                    'id' => $ret->id,
+                    'return_number' => $ret->return_number,
+                    'receipt_number' => $ret->receipt?->receipt_number ?? '-',
+                    'status' => $ret->status->value,
+                    'status_label' => $ret->status->label(),
+                    'settlement_type' => $ret->settlement_type->value,
+                    'settlement_type_label' => $ret->settlement_type->shortLabel(),
+                    'reason' => $ret->reason->value,
+                    'reason_label' => $ret->reason->label(),
+                    'items_count' => (int) ($ret->items_count ?? 0),
+                    'total_return_amount' => (float) $ret->total_return_amount,
+                    'creator_name' => $ret->creator?->name ?? 'Sistem',
+                    'created_at' => $ret->created_at?->format('d M Y H:i') ?? '-',
+                    'completed_at' => $ret->completed_at?->format('d M Y H:i'),
+                ]),
             ],
             'permissions' => [
                 'canEdit' => $user->can('update', $purchaseOrder),
@@ -452,6 +470,7 @@ class PurchaseOrderController extends Controller
                 'canCloseRemaining' => $user->can('closeRemaining', $purchaseOrder),
                 'canRecordPayment' => $user->can('recordPayment', $purchaseOrder),
                 'canCancel' => $user->can('cancel', $purchaseOrder),
+                'canCreateReturn' => $user->can('create', PurchaseReturn::class) && $purchaseOrder->receipts->isNotEmpty(),
             ],
             'financialAccounts' => $financialAccounts,
             'paymentMethods' => collect(PaymentMethod::cases())->map(fn ($m) => [

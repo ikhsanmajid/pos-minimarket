@@ -217,8 +217,6 @@ const fieldLabels: Record<string, string> = {
     voucher_code: 'Kode Voucher',
     voucher_discount_amount: 'Potongan Voucher',
     voucher_clawback_amount: 'Penyesuaian Retur Voucher',
-    special_price: 'Harga Tebus Murah',
-    promo_clawback_amount: 'Penyesuaian Retur Promo',
     max_discount: 'Plafon Maks. Diskon',
     min_spend: 'Minimal Belanja',
     valid_from: 'Berlaku Dari',
@@ -244,6 +242,20 @@ const fieldLabels: Record<string, string> = {
     reserved_until: 'Batas Reservasi',
     redeemed_at: 'Waktu Redeem',
     released_at: 'Waktu Dilepas',
+    settlement_type: 'Mekanisme Penyelesaian',
+    total_return_amount: 'Total Nilai Retur',
+    payable_deducted_amount: 'Nominal Potong Hutang',
+    refunded_amount: 'Nominal Refund Kas/Bank',
+    credit_issued_amount: 'Nominal Kredit Supplier',
+    credit_balance: 'Saldo Kredit Supplier',
+    old_credit_balance: 'Saldo Kredit Lama',
+    new_credit_balance: 'Saldo Kredit Baru',
+    deducted_amount: 'Nominal Dipotong',
+    old_remaining_amount: 'Sisa Hutang Lama',
+    new_remaining_amount: 'Sisa Hutang Baru',
+    old_status: 'Status Lama',
+    new_status: 'Status Baru',
+    total_base_qty: 'Total Qty Dasar',
 }
 
 const CURRENCY_FIELDS = new Set([
@@ -301,6 +313,16 @@ const CURRENCY_FIELDS = new Set([
     'promo_clawback_amount',
     'member_price',
     'points_redeem_amount',
+    'total_return_amount',
+    'payable_deducted_amount',
+    'refunded_amount',
+    'credit_issued_amount',
+    'credit_balance',
+    'old_credit_balance',
+    'new_credit_balance',
+    'deducted_amount',
+    'old_remaining_amount',
+    'new_remaining_amount',
 ])
 
 const STATUS_LABELS: Record<string, string> = {
@@ -390,6 +412,15 @@ const STATUS_LABELS: Record<string, string> = {
     free_item: 'Gratis Produk',
     product_specific: 'Potongan Produk Tertentu',
     cash_voucher: 'Voucher Tunai (Gift Voucher)',
+    reduce_payable: 'Potong Hutang Supplier (AP)',
+    cash_refund: 'Pengembalian Dana ke Akun Keuangan',
+    supplier_credit: 'Saldo Kredit Supplier',
+    damaged_on_arrival: 'Rusak Saat Tiba',
+    wrong_item: 'Salah Kirim Barang',
+    over_delivery: 'Kelebihan Kirim',
+    quality_issue: 'Kualitas Tidak Sesuai',
+    other: 'Lainnya',
+    purchase_return: 'Retur Pembelian',
 }
 
 export const isPlainObject = (val: unknown): val is Record<string, unknown> =>

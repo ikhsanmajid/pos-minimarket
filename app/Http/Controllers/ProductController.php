@@ -330,6 +330,10 @@ class ProductController extends Controller
                                 StockMovementType::SaleReturn->value,
                                 StockMovementType::SaleReturnIn->value,
                             ],
+                            StockMovementType::PurchaseReturn->value, StockMovementType::PurchaseReturnOut->value => [
+                                StockMovementType::PurchaseReturn->value,
+                                StockMovementType::PurchaseReturnOut->value,
+                            ],
                             default => [$type],
                         };
 
@@ -375,7 +379,7 @@ class ProductController extends Controller
                     ['value' => StockMovementType::AdjustmentIn->value, 'label' => StockMovementType::AdjustmentIn->label()],
                     ['value' => StockMovementType::AdjustmentOut->value, 'label' => StockMovementType::AdjustmentOut->label()],
                     ['value' => StockMovementType::Opname->value, 'label' => StockMovementType::Opname->label()],
-                    ['value' => StockMovementType::PurchaseReturnOut->value, 'label' => StockMovementType::PurchaseReturnOut->label()],
+                    ['value' => StockMovementType::PurchaseReturn->value, 'label' => StockMovementType::PurchaseReturn->label()],
                 ];
 
                 return [

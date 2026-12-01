@@ -31,7 +31,7 @@ export function ReportHeaderTabs({
     const { user } = useAuth()
     const role = (user?.role as string) || ''
 
-    const tabs: TabDef[] = [
+    const allTabs: TabDef[] = [
         {
             key: 'sales',
             label: 'Penjualan',
@@ -60,7 +60,9 @@ export function ReportHeaderTabs({
             roles: ['admin'],
             icon: Landmark,
         },
-    ].filter((tab) => tab.roles.includes(role))
+    ]
+
+    const tabs = allTabs.filter((tab) => tab.roles.includes(role))
 
     return (
         <div className="mb-5 space-y-4">

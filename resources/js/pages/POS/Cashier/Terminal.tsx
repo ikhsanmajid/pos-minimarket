@@ -247,7 +247,11 @@ const Terminal = () => {
                 if (appliedVouchers.length > 0 && Array.isArray(data.vouchers)) {
                     const removed = data.vouchers.filter((v) => v.auto_removed)
                     if (removed.length > 0) {
-                        const removedCodes = new Set(removed.map((v) => v.code.toUpperCase()))
+                        const removedCodes = new Set(
+                            removed
+                                .map((v) => v.code?.toUpperCase())
+                                .filter((code): code is string => Boolean(code))
+                        )
                         setAppliedVouchers((prev) =>
                             prev.filter((v) => !removedCodes.has(v.code.toUpperCase()))
                         )
@@ -1522,7 +1526,7 @@ const Terminal = () => {
                                         <div className="space-y-1.5 pt-1">
                                             {appliedVouchers.map((v) => {
                                                 const serverVoucher = serverPricing?.vouchers?.find(
-                                                    (sv) => sv.code.toUpperCase() === v.code.toUpperCase()
+                                                    (sv) => (sv.code ?? '').toUpperCase() === v.code.toUpperCase()
                                                 )
                                                 const displayDiscount =
                                                     serverVoucher?.discount_amount ?? v.discount_amount
