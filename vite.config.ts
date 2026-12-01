@@ -26,6 +26,7 @@ export default defineConfig({
         tailwindcss(),
         wayfinder({
             formVariants: true,
+            command: process.env.VERCEL ? 'echo "skip wayfinder"' : 'php artisan wayfinder:generate --with-form',
         }),
     ]),
     server: {
