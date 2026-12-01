@@ -2,15 +2,19 @@
 
 namespace App\Http\Middleware;
 
-use App\Enums\CashierShiftStatus;
 use App\Enums\UserRoles;
-use App\Models\CashierShift;
-use App\Services\StoreSettingService;
+use App\Services\Settings\StoreSettingService;
+use App\Services\Shifts\CashierShiftService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
+    public function __construct(
+        public StoreSettingService $storeSettingService,
+        public CashierShiftService $cashierShiftService,
+    ) {}
+
     /**
      * The root template that's loaded on the first page visit.
      *
@@ -39,25 +43,19 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        // dd($request->user());
-
         return [
             ...parent::share($request),
             'auth' => [
                 'user' => $request->user() ? $request->user() : null,
             ],
-            'storeSettings' => fn (): array => app(StoreSettingService::class)->getPublicSettings(),
+            'storeSettings' => fn (): array => $this->storeSettingService->getPublicSettings(),
             'activeShift' => function () use ($request): ?array {
                 $user = $request->user();
                 if (! $user || ! $user->hasRoles([UserRoles::Admin, UserRoles::Supervisor, UserRoles::Cashier])) {
                     return null;
                 }
 
-                $shift = CashierShift::query()
-                    ->where('user_id', $user->id)
-                    ->where('status', CashierShiftStatus::Open->value)
-                    ->latest('opened_at')
-                    ->first(['id', 'shift_number', 'register_name', 'opened_at', 'starting_cash']);
+                $shift = $this->cashierShiftService->getActiveShiftForUser($user);
 
                 if (! $shift) {
                     return null;

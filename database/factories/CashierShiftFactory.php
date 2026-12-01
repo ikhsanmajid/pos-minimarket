@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Enums\CashierShiftStatus;
-use App\Models\CashierShift;
-use App\Models\User;
+use App\Models\Shifts\CashierShift;
+use App\Models\Users\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -12,6 +12,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class CashierShiftFactory extends Factory
 {
+    protected $model = CashierShift::class;
+
     public function definition(): array
     {
         return [

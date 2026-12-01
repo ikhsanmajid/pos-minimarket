@@ -6,10 +6,11 @@ use App\Enums\FinancialTransactionType;
 use App\Enums\PaymentStatus;
 use App\Enums\PromotionFunding;
 use App\Enums\TransactionStatus;
-use App\Models\AccountPayable;
-use App\Models\AppliedPromotion;
-use App\Models\FinancialAccount;
-use App\Models\FinancialTransaction;
+use App\Models\Finance\AccountPayable;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Finance\FinancialTransaction;
+use App\Models\Promotions\AppliedPromotion;
+use App\Services\Promotions\SupplierPromoClaimService;
 use Carbon\CarbonImmutable;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
@@ -469,7 +470,7 @@ class FinanceReportService
                 'supplier_discount_amount' => $supplierAmt,
                 'claim_status' => $claimStatus,
                 'settlement_method_label' => $row->settlement_method
-                    ? (\App\Services\SupplierPromoClaimService::SETTLEMENT_METHODS[$row->settlement_method] ?? $row->settlement_method)
+                    ? (SupplierPromoClaimService::SETTLEMENT_METHODS[$row->settlement_method] ?? $row->settlement_method)
                     : null,
                 'claimed_at' => $row->claimed_at?->copy()->timezone($tz)->format('d M Y H:i'),
                 'claim_reference' => $row->claim_reference,

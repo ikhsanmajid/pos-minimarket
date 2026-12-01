@@ -11,7 +11,7 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import PosController from '@/actions/App/Http/Controllers/PosController'
+import PosController from '@/actions/App/Http/Controllers/Pos/PosController'
 import type { PosLookupProduct } from '@/types'
 import { formatRupiah } from './posUtils'
 

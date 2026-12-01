@@ -7,7 +7,7 @@ import DataTablePagination, { type PaginationMeta } from '@/components/dataTable
 import { DataTableSortHeader } from '@/components/dataTableSortHeader'
 import { Loader2, RefreshCw } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 import type { DetailProductData } from '../DetailProduct'
 import {
     StockMovementSearch,

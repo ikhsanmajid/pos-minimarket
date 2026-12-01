@@ -10,7 +10,7 @@ import { SummaryStatCard, SummaryStatGrid } from '@/components/SummaryStatCard'
 import { formatDateRangeLabel, formatNumber, formatRupiah } from '@/lib/utils'
 import { CheckCircle2, Clock, Eye, Scale, TrendingUp } from 'lucide-react'
 import type { PageProps } from '@/types'
-import CashierShiftController from '@/actions/App/Http/Controllers/CashierShiftController'
+import CashierShiftController from '@/actions/App/Http/Controllers/Shifts/CashierShiftController'
 import shiftsRoutes from '@/routes/pos/shifts'
 import ShiftHistoryTableToolbar, {
     type CashierOption,

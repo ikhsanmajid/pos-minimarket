@@ -47,8 +47,9 @@ import { useAuth } from '@/hooks/use-auth'
 import { ReceiveGoodsDialog, type ReceiveItemInput } from './component/ReceiveGoodsDialog'
 import { RecordPaymentDialog } from './component/RecordPaymentDialog'
 import { RejectPurchaseOrderDialog } from './component/RejectPurchaseOrderDialog'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
+import GoodsReceiptController from '@/actions/App/Http/Controllers/Procurement/GoodsReceiptController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
 import {
     nrbSettlementBadgeConfig,
     nrbStatusBadgeConfig,
@@ -818,7 +819,7 @@ export function DetailPurchaseOrder({
                                         size="xs"
                                         render={
                                             <a
-                                                href={PurchaseOrderController.downloadReceiptPdf.url({
+                                                href={GoodsReceiptController.downloadPdf.url({
                                                     purchaseOrder: purchaseOrder.id,
                                                     receipt: receipt.id,
                                                 })}

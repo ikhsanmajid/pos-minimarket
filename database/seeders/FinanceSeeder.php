@@ -4,8 +4,8 @@ namespace Database\Seeders;
 
 use App\Enums\FinancialAccountType;
 use App\Enums\FinancialCategoryType;
-use App\Models\FinancialAccount;
-use App\Models\FinancialCategory;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Finance\FinancialCategory;
 use Illuminate\Database\Seeder;
 
 class FinanceSeeder extends Seeder

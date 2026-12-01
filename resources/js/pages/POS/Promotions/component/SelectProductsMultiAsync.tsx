@@ -3,7 +3,7 @@ import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
 import type { MultiValue } from 'react-select'
 import { cn } from '@/lib/utils'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 
 export interface PromotionProductOption {
     value: number

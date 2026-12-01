@@ -10,7 +10,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import SupplierPromoClaimController from '@/actions/App/Http/Controllers/SupplierPromoClaimController'
+import SupplierPromoClaimController from '@/actions/App/Http/Controllers/Promotions/SupplierPromoClaimController'
 import { Loader2, Search, X } from 'lucide-react'
 import type { SupplierPromoClaimFilters } from './supplierPromoClaimColumns'
 

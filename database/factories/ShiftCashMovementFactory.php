@@ -3,9 +3,9 @@
 namespace Database\Factories;
 
 use App\Enums\ShiftCashMovementType;
-use App\Models\CashierShift;
-use App\Models\ShiftCashMovement;
-use App\Models\User;
+use App\Models\Shifts\CashierShift;
+use App\Models\Shifts\ShiftCashMovement;
+use App\Models\Users\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -13,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\Factory;
  */
 class ShiftCashMovementFactory extends Factory
 {
+    protected $model = ShiftCashMovement::class;
+
     public function definition(): array
     {
         return [

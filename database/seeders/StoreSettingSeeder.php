@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use App\Enums\RoundingMode;
-use App\Models\StoreSetting;
+use App\Models\Settings\StoreSetting;
 use Illuminate\Database\Seeder;
 
 class StoreSettingSeeder extends Seeder

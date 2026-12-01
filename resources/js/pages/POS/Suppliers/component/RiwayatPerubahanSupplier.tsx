@@ -14,7 +14,7 @@ import { DataTable, type DataTableColumn } from '@/components/dataTable'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
 import { History, Eye, RefreshCw, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import SupplierController from '@/actions/App/Http/Controllers/SupplierController'
+import SupplierController from '@/actions/App/Http/Controllers/Procurement/SupplierController'
 import type { SupplierRow } from '../Supplier'
 
 export type SupplierActivity = {

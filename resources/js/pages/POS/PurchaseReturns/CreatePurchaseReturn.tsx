@@ -28,7 +28,7 @@ import {
     Save,
     Wallet,
 } from 'lucide-react'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
 import { formatRupiah } from './component/purchaseReturnUtils'
 import SelectReceiptAsync, { type ReceiptOption } from './component/SelectReceiptAsync'
 

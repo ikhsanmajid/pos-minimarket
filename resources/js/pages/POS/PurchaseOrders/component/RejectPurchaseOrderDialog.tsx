@@ -13,7 +13,7 @@ import {
 import { Label } from '@/components/ui/label'
 import { Field, FieldError } from '@/components/ui/field'
 import { XCircle } from 'lucide-react'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 
 interface RejectPurchaseOrderDialogProps {
     poId: number

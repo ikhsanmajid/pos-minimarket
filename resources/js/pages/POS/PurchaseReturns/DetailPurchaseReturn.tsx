@@ -33,9 +33,9 @@ import {
     ShieldCheck,
     Wallet,
 } from 'lucide-react'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
-import SupplierController from '@/actions/App/Http/Controllers/SupplierController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
+import SupplierController from '@/actions/App/Http/Controllers/Procurement/SupplierController'
 import {
     formatRupiah,
     nrbReasonBadgeConfig,

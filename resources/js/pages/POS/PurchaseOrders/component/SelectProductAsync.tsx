@@ -2,7 +2,7 @@ import React, { useId, useMemo, useState } from 'react'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
 import { cn } from '@/lib/utils'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 import type { ActionMeta, SingleValue } from 'react-select'
 import type { ProductUnitOption } from './purchaseOrderUtils'
 

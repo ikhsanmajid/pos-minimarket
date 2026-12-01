@@ -13,7 +13,7 @@ import DataTablePagination, { type PaginationMeta } from '@/components/dataTable
 import SupplierTableToolbar, { type SupplierFilters } from './component/SupplierSearch'
 import { DialogAddSupplier } from './component/DialogAddSupplier'
 import { SupplierActionsCell } from './component/SupplierActionsCell'
-import SupplierController from '@/actions/App/Http/Controllers/SupplierController'
+import SupplierController from '@/actions/App/Http/Controllers/Procurement/SupplierController'
 import { DataTableSortHeader } from '@/components/dataTableSortHeader'
 
 export type SupplierRow = {

@@ -47,7 +47,7 @@ import {
     X,
 } from 'lucide-react'
 import cashier from '@/routes/pos/cashier'
-import PosController from '@/actions/App/Http/Controllers/PosController'
+import PosController from '@/actions/App/Http/Controllers/Pos/PosController'
 import shifts from '@/routes/pos/shifts'
 import transactions from '@/routes/pos/transactions'
 import type {

@@ -4,7 +4,7 @@ import AuthenticatedLayout from '@/layouts/AuthenticatedLayout'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import ProductController from '@/actions/App/Http/Controllers/ProductController'
+import ProductController from '@/actions/App/Http/Controllers/Catalog/ProductController'
 import {
     ArrowLeft,
     Crown,

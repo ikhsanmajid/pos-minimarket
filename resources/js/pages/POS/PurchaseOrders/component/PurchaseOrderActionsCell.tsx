@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { MoreHorizontal, Eye, Pencil, Trash2, Ban, FileDown, Lock } from 'lucide-react'
 import type { PurchaseOrderRow } from '../PurchaseOrder'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 
 interface PurchaseOrderActionsCellProps {
     po: PurchaseOrderRow

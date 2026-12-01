@@ -3,9 +3,9 @@
 use App\Enums\ActivityLogCategory;
 use App\Enums\TransactionStatus;
 use App\Enums\UserRoles;
-use App\Models\Customer;
-use App\Models\Transaction;
-use App\Models\User;
+use App\Models\Loyalty\Customer;
+use App\Models\Pos\Transaction;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Activitylog\Models\Activity;
 

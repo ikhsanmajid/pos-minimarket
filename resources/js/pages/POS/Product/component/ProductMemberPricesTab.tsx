@@ -21,7 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import ProductMemberPriceController from '@/actions/App/Http/Controllers/ProductMemberPriceController'
+import ProductMemberPriceController from '@/actions/App/Http/Controllers/Catalog/ProductMemberPriceController'
 import type { CustomerTierOption, ProductMemberPriceRow } from '@/types'
 import { Crown, Pencil, Plus, Trash2 } from 'lucide-react'
 import type { DetailProductData } from '../DetailProduct'

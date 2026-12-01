@@ -21,7 +21,7 @@ import {
     SelectTrigger,
     SelectValue,
 } from '@/components/ui/select'
-import PromotionController from '@/actions/App/Http/Controllers/PromotionController'
+import PromotionController from '@/actions/App/Http/Controllers/Promotions/PromotionController'
 import type { PromotionRow } from '@/types'
 import { Plus, Search, Trash2 } from 'lucide-react'
 import {

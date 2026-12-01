@@ -3,9 +3,9 @@
 use App\Enums\ActivityLogCategory;
 use App\Enums\CashierShiftStatus;
 use App\Enums\UserRoles;
-use App\Models\CashRegister;
-use App\Models\CashierShift;
-use App\Models\User;
+use App\Models\Shifts\CashierShift;
+use App\Models\Shifts\CashRegister;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 use Spatie\Activitylog\Models\Activity;
 

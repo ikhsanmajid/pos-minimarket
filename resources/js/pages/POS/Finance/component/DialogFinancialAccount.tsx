@@ -22,7 +22,7 @@ import {
     SelectValue,
 } from '@/components/ui/select'
 import { Wallet } from 'lucide-react'
-import FinancialAccountController from '@/actions/App/Http/Controllers/FinancialAccountController'
+import FinancialAccountController from '@/actions/App/Http/Controllers/Finance/FinancialAccountController'
 import type { FinancialAccountRow } from '../FinancialAccount'
 
 interface DialogFinancialAccountProps {

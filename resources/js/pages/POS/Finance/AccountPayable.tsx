@@ -20,8 +20,8 @@ import { Search, X, CreditCard, AlertTriangle, CheckCircle2, Clock, FileWarning 
 import { toast } from 'react-toastify'
 import type { PageProps } from '@/types'
 import { useAuth } from '@/hooks/use-auth'
-import AccountPayableController from '@/actions/App/Http/Controllers/AccountPayableController'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import AccountPayableController from '@/actions/App/Http/Controllers/Finance/AccountPayableController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 import { RecordPaymentDialog } from '../PurchaseOrders/component/RecordPaymentDialog'
 import {
     paymentStatusBadgeConfig,

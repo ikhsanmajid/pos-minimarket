@@ -19,8 +19,8 @@ import {
     RotateCcw,
     Wallet,
 } from 'lucide-react'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
+import PurchaseOrderController from '@/actions/App/Http/Controllers/Procurement/PurchaseOrderController'
 import PurchaseReturnSearch, {
     type PurchaseReturnFilters,
     type SelectOption,

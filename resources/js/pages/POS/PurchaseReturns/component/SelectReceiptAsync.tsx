@@ -2,7 +2,7 @@ import React, { useId } from 'react'
 import AsyncSelect from 'react-select/async'
 import { useDebouncedCallback } from 'use-debounce'
 import { cn } from '@/lib/utils'
-import PurchaseReturnController from '@/actions/App/Http/Controllers/PurchaseReturnController'
+import PurchaseReturnController from '@/actions/App/Http/Controllers/Procurement/PurchaseReturnController'
 import type { ActionMeta, SingleValue } from 'react-select'
 
 export interface ReceiptItemOption {

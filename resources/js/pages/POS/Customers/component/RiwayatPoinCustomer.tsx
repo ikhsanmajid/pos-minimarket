@@ -3,7 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import DataTablePagination, { type PaginationMeta } from '@/components/dataTablePagination'
-import CustomerController from '@/actions/App/Http/Controllers/CustomerController'
+import CustomerController from '@/actions/App/Http/Controllers/Loyalty/CustomerController'
 import { formatNumber } from '@/lib/utils'
 import type { CustomerPointLedgerRow } from '@/types'
 import { Award, RefreshCw } from 'lucide-react'

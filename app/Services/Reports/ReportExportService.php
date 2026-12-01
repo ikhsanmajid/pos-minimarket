@@ -3,8 +3,8 @@
 namespace App\Services\Reports;
 
 use App\Enums\ActivityLogCategory;
-use App\Models\User;
-use App\Services\StoreSettingService;
+use App\Models\Users\User;
+use App\Services\Settings\StoreSettingService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Illuminate\Support\Collection;

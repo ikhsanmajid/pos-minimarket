@@ -7,16 +7,16 @@ use App\Enums\PaymentStatus;
 use App\Enums\PurchaseOrderStatus;
 use App\Enums\ReceivingStatus;
 use App\Enums\UserRoles;
-use App\Models\AccountPayable;
-use App\Models\CashierShift;
-use App\Models\Category;
-use App\Models\FinancialAccount;
-use App\Models\Product;
-use App\Models\PurchaseOrder;
-use App\Models\Supplier;
-use App\Models\Transaction;
-use App\Models\TransactionDetail;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Finance\AccountPayable;
+use App\Models\Finance\FinancialAccount;
+use App\Models\Pos\Transaction;
+use App\Models\Pos\TransactionDetail;
+use App\Models\Procurement\PurchaseOrder;
+use App\Models\Procurement\Supplier;
+use App\Models\Shifts\CashierShift;
+use App\Models\Users\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
 function seedDashboardSampleData(User $admin, User $cashier): void

@@ -13,7 +13,7 @@ import DataTablePagination, { type PaginationMeta } from '@/components/dataTable
 import CategoryTableToolbar, { type CategoryFilters } from './component/CategorySearch'
 import { DialogAddCategory } from './component/DialogAddCategory'
 import { CategoryActionsCell } from './component/CategoryActionsCell'
-import CategoryController from '@/actions/App/Http/Controllers/CategoryController'
+import CategoryController from '@/actions/App/Http/Controllers/Catalog/CategoryController'
 import { DataTableSortHeader } from '@/components/dataTableSortHeader'
 
 export type CategoryRow = {

@@ -1,10 +1,10 @@
 <?php
 
 use App\Enums\UserRoles;
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\ProductUnit;
-use App\Models\User;
+use App\Models\Catalog\Category;
+use App\Models\Catalog\Product;
+use App\Models\Catalog\ProductUnit;
+use App\Models\Users\User;
 
 function createCategory(): Category
 {
