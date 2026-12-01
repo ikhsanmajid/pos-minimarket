@@ -6,6 +6,7 @@ use App\Enums\ActivityLogCategory;
 use App\Enums\PromotionFunding;
 use App\Enums\VoucherStatus;
 use App\Enums\VoucherType;
+use App\Support\ScheduleWindowEvaluator;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -186,6 +187,9 @@ class Voucher extends Model
                 'stackable_with_promo',
                 'stackable_with_voucher',
                 'funding',
+                'supplier_id',
+                'store_share_percent',
+                'supplier_share_percent',
                 'status',
             ])
             ->logOnlyDirty()
@@ -220,38 +224,14 @@ class Voucher extends Model
     public function isWithinAllowedDayAndHours(CarbonInterface $at): bool
     {
         $tz = (string) config('pos_promotions.timezone', 'Asia/Jakarta');
-        $localTime = $at->copy()->timezone($tz);
 
-        // isoWeekday: 1 = Senin ... 7 = Minggu -> bit 0..6
-        $dayBit = 1 << ($localTime->dayOfWeekIso - 1);
-        $mask = (int) ($this->allowed_days ?? 127);
-
-        if (($mask & $dayBit) === 0) {
-            return false;
-        }
-
-        if ($this->allowed_hours_start !== null && $this->allowed_hours_end !== null) {
-            $currentHms = $localTime->format('H:i:s');
-            $startHms = strlen($this->allowed_hours_start) === 5
-                ? "{$this->allowed_hours_start}:00"
-                : $this->allowed_hours_start;
-            $endHms = strlen($this->allowed_hours_end) === 5
-                ? "{$this->allowed_hours_end}:59"
-                : $this->allowed_hours_end;
-
-            if ($startHms <= $endHms) {
-                if ($currentHms < $startHms || $currentHms > $endHms) {
-                    return false;
-                }
-            } else {
-                // Rentang lintas tengah malam (mis. 22:00 - 02:00)
-                if ($currentHms < $startHms && $currentHms > $endHms) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
+        return ScheduleWindowEvaluator::matches(
+            at: $at,
+            daysMask: $this->allowed_days ?: 127,
+            timeStart: $this->allowed_hours_start,
+            timeEnd: $this->allowed_hours_end,
+            timezone: $tz,
+        );
     }
 
     public function remainingQuota(): ?int

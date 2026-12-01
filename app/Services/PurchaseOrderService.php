@@ -12,6 +12,7 @@ use App\Models\ProductUnit;
 use App\Models\PurchaseOrder;
 use App\Models\PurchaseOrderItem;
 use App\Models\User;
+use App\Services\Procurement\PurchaseOrderCalculator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -27,26 +28,7 @@ class PurchaseOrderService
      */
     public function calculateItemAmounts(array $row): array
     {
-        $qty = max(0, (int) ($row['quantity_ordered'] ?? 0));
-        $unitCost = max(0, (float) ($row['unit_cost'] ?? 0));
-        $gross = round($qty * $unitCost, 2);
-
-        $discountType = ($row['discount_type'] ?? 'fixed') === 'percent' ? 'percent' : 'fixed';
-        $discountValue = max(0, (float) ($row['discount_value'] ?? 0));
-
-        if ($discountType === 'percent') {
-            $discountValue = min(100, $discountValue);
-            $discountAmount = round($gross * ($discountValue / 100), 2);
-        } else {
-            $discountAmount = round(min($gross, $discountValue), 2);
-        }
-
-        return [
-            'discount_type' => $discountType,
-            'discount_value' => $discountValue,
-            'discount_amount' => $discountAmount,
-            'subtotal' => max(0, round($gross - $discountAmount, 2)),
-        ];
+        return PurchaseOrderCalculator::calculateItemAmounts($row);
     }
 
     /**
@@ -58,41 +40,7 @@ class PurchaseOrderService
      */
     public function calculateTotals(float $subtotal, array $data): array
     {
-        $discountType = ($data['discount_type'] ?? 'fixed') === 'percent' ? 'percent' : 'fixed';
-        $discountValue = max(0, (float) ($data['discount_value'] ?? 0));
-
-        if ($discountType === 'percent') {
-            $discountValue = min(100, $discountValue);
-            $discountAmount = round($subtotal * ($discountValue / 100), 2);
-        } else {
-            $discountAmount = round(min($subtotal, $discountValue), 2);
-        }
-
-        $taxableAmount = max(0, round($subtotal - $discountAmount, 2));
-
-        $taxType = ($data['tax_type'] ?? 'percent') === 'fixed' ? 'fixed' : 'percent';
-        $rawTaxValue = $data['tax_value'] ?? $data['tax_percentage'] ?? 0;
-        $taxValue = max(0, (float) $rawTaxValue);
-
-        if ($taxType === 'percent') {
-            $taxValue = min(100, $taxValue);
-            $taxPercentage = $taxValue;
-            $taxAmount = round($taxableAmount * ($taxValue / 100), 2);
-        } else {
-            $taxPercentage = 0.0;
-            $taxAmount = round($taxValue, 2);
-        }
-
-        return [
-            'discount_type' => $discountType,
-            'discount_value' => $discountValue,
-            'discount_amount' => $discountAmount,
-            'tax_type' => $taxType,
-            'tax_value' => $taxValue,
-            'tax_percentage' => $taxPercentage,
-            'tax_amount' => $taxAmount,
-            'total_amount' => round($taxableAmount + $taxAmount, 2),
-        ];
+        return PurchaseOrderCalculator::calculateTotals($subtotal, $data);
     }
 
     /**

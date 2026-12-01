@@ -14,6 +14,7 @@ use App\Models\ProductUnit;
 use App\Models\StockMovement;
 use App\Models\User;
 use App\Services\ProductUnitService;
+use App\Support\Query\TableQueryBuilder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -70,13 +71,15 @@ class ProductController extends Controller
         $toolbarDirection = strtolower((string) $request->input('direction')) === 'asc' ? 'asc' : 'desc';
         $hasToolbarSort = ! empty($toolbarSort) && in_array($toolbarSort, $allowedToolbarSorts, true);
 
+        $likeOperator = TableQueryBuilder::likeOperator();
+
         $query = Product::with(['category', 'units'])
-            ->when($request->search, function ($query, $search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('name', 'ilike', "%{$search}%")
-                        ->orWhere('barcode', 'ilike', "%{$search}%")
-                        ->orWhereHas('units', function ($u) use ($search) {
-                            $u->where('barcode', 'ilike', "%{$search}%");
+            ->when($request->search, function ($query, $search) use ($likeOperator) {
+                $query->where(function ($q) use ($search, $likeOperator) {
+                    $q->where('name', $likeOperator, "%{$search}%")
+                        ->orWhere('barcode', $likeOperator, "%{$search}%")
+                        ->orWhereHas('units', function ($u) use ($search, $likeOperator) {
+                            $u->where('barcode', $likeOperator, "%{$search}%");
                         });
                 });
             })
@@ -534,17 +537,19 @@ class ProductController extends Controller
         $search = trim((string) $request->input('search', $request->input('q', '')));
         $onlyActive = $request->boolean('only_active', true);
 
+        $likeOperator = TableQueryBuilder::likeOperator();
+
         $products = Product::query()
             ->with(['category:id,name', 'activeUnits'])
             ->when($onlyActive, function ($query) {
                 $query->where('active', true);
             })
-            ->when($search !== '', function ($query) use ($search) {
-                $query->where(function ($q) use ($search) {
-                    $q->where('name', 'ilike', "%{$search}%")
-                        ->orWhere('barcode', 'ilike', "%{$search}%")
-                        ->orWhereHas('units', function ($u) use ($search) {
-                            $u->where('barcode', 'ilike', "%{$search}%");
+            ->when($search !== '', function ($query) use ($search, $likeOperator) {
+                $query->where(function ($q) use ($search, $likeOperator) {
+                    $q->where('name', $likeOperator, "%{$search}%")
+                        ->orWhere('barcode', $likeOperator, "%{$search}%")
+                        ->orWhereHas('units', function ($u) use ($search, $likeOperator) {
+                            $u->where('barcode', $likeOperator, "%{$search}%");
                         });
                 });
             })

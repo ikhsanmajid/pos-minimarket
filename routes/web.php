@@ -3,15 +3,17 @@
 use App\Http\Controllers\AccountPayableController;
 use App\Http\Controllers\ActivityLogController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CashierShiftController;
+use App\Http\Controllers\CashRegisterController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\FinancialAccountController;
 use App\Http\Controllers\FinancialCategoryController;
 use App\Http\Controllers\FinancialTransactionController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\Pos\HeldCartController;
 use App\Http\Controllers\PosController;
+use App\Http\Controllers\Procurement\GoodsReceiptController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProductMemberPriceController;
 use App\Http\Controllers\ProductPriceTierController;
@@ -19,10 +21,14 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PurchaseOrderController;
 use App\Http\Controllers\PurchaseReturnController;
-use App\Http\Controllers\Reports\ReportController;
+use App\Http\Controllers\Reports\FinanceAgingReportController;
+use App\Http\Controllers\Reports\ProfitLossReportController;
+use App\Http\Controllers\Reports\SalesReportController;
+use App\Http\Controllers\Reports\StockValuationReportController;
 use App\Http\Controllers\SalesReturnController;
 use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\StockOpnameController;
+use App\Http\Controllers\StorageFileController;
 use App\Http\Controllers\StoreSettingController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\SupplierPromoClaimController;
@@ -59,9 +65,9 @@ Route::middleware('auth')->group(function () {
             Route::post('/voucher/release', [PosController::class, 'releaseVoucher'])->name('voucher.release');
             Route::get('/check-promo', [PosController::class, 'checkProductPromo'])->name('check-promo');
             Route::post('/checkout', [PosController::class, 'checkout'])->name('checkout');
-            Route::post('/hold', [PosController::class, 'hold'])->name('hold');
-            Route::get('/held', [PosController::class, 'heldList'])->name('held.index');
-            Route::delete('/held/{heldTransaction}', [PosController::class, 'deleteHeld'])->name('held.destroy');
+            Route::post('/hold', [HeldCartController::class, 'store'])->name('hold');
+            Route::get('/held', [HeldCartController::class, 'index'])->name('held.index');
+            Route::delete('/held/{heldTransaction}', [HeldCartController::class, 'destroy'])->name('held.destroy');
         });
 
         // Riwayat Transaksi, Void & Retur Penjualan
@@ -152,7 +158,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/', [PurchaseOrderController::class, 'store'])->name('store');
             Route::get('/{purchaseOrder}', [PurchaseOrderController::class, 'show'])->name('show');
             Route::get('/{purchaseOrder}/pdf', [PurchaseOrderController::class, 'downloadPdf'])->name('pdf');
-            Route::get('/{purchaseOrder}/receipts/{receipt}/pdf', [PurchaseOrderController::class, 'downloadReceiptPdf'])->name('receipt-pdf');
+            Route::get('/{purchaseOrder}/receipts/{receipt}/pdf', [GoodsReceiptController::class, 'downloadPdf'])->name('receipt-pdf');
             Route::get('/{purchaseOrder}/edit', [PurchaseOrderController::class, 'edit'])->name('edit');
             Route::match(['post', 'patch'], '/{purchaseOrder}', [PurchaseOrderController::class, 'update'])->name('update');
             Route::delete('/{purchaseOrder}', [PurchaseOrderController::class, 'destroy'])->name('destroy');
@@ -160,7 +166,7 @@ Route::middleware('auth')->group(function () {
             Route::post('/{purchaseOrder}/approve', [PurchaseOrderController::class, 'approve'])->name('approve');
             Route::post('/{purchaseOrder}/reject', [PurchaseOrderController::class, 'reject'])->name('reject');
             Route::post('/{purchaseOrder}/revise', [PurchaseOrderController::class, 'revise'])->name('revise');
-            Route::post('/{purchaseOrder}/receive', [PurchaseOrderController::class, 'receive'])->name('receive');
+            Route::post('/{purchaseOrder}/receive', [GoodsReceiptController::class, 'store'])->name('receive');
             Route::post('/{purchaseOrder}/payments', [PurchaseOrderController::class, 'recordPayment'])->name('payments.store');
             Route::post('/{purchaseOrder}/close-remaining', [PurchaseOrderController::class, 'closeRemaining'])->name('close-remaining');
             Route::post('/{purchaseOrder}/cancel', [PurchaseOrderController::class, 'cancel'])->name('cancel');
@@ -212,23 +218,23 @@ Route::middleware('auth')->group(function () {
 
         // Laporan Bisnis & Ekspor (CSV / PDF)
         Route::prefix('/reports')->name('reports.')->group(function () {
-            Route::get('/cashiers/search', [ReportController::class, 'searchCashiers'])->name('cashiers.search');
+            Route::get('/cashiers/search', [SalesReportController::class, 'searchCashiers'])->name('cashiers.search');
 
-            Route::get('/sales', [ReportController::class, 'sales'])->name('sales');
-            Route::get('/sales/export/csv', [ReportController::class, 'exportSalesCsv'])->name('sales.export.csv');
-            Route::get('/sales/export/pdf', [ReportController::class, 'exportSalesPdf'])->name('sales.export.pdf');
+            Route::get('/sales', [SalesReportController::class, 'index'])->name('sales');
+            Route::get('/sales/export/csv', [SalesReportController::class, 'exportCsv'])->name('sales.export.csv');
+            Route::get('/sales/export/pdf', [SalesReportController::class, 'exportPdf'])->name('sales.export.pdf');
 
-            Route::get('/profit-loss', [ReportController::class, 'profitLoss'])->name('profit-loss');
-            Route::get('/profit-loss/export/csv', [ReportController::class, 'exportProfitLossCsv'])->name('profit-loss.export.csv');
-            Route::get('/profit-loss/export/pdf', [ReportController::class, 'exportProfitLossPdf'])->name('profit-loss.export.pdf');
+            Route::get('/profit-loss', [ProfitLossReportController::class, 'index'])->name('profit-loss');
+            Route::get('/profit-loss/export/csv', [ProfitLossReportController::class, 'exportCsv'])->name('profit-loss.export.csv');
+            Route::get('/profit-loss/export/pdf', [ProfitLossReportController::class, 'exportPdf'])->name('profit-loss.export.pdf');
 
-            Route::get('/stock-valuation', [ReportController::class, 'stockValuation'])->name('stock-valuation');
-            Route::get('/stock-valuation/export/csv', [ReportController::class, 'exportStockCsv'])->name('stock-valuation.export.csv');
-            Route::get('/stock-valuation/export/pdf', [ReportController::class, 'exportStockPdf'])->name('stock-valuation.export.pdf');
+            Route::get('/stock-valuation', [StockValuationReportController::class, 'index'])->name('stock-valuation');
+            Route::get('/stock-valuation/export/csv', [StockValuationReportController::class, 'exportCsv'])->name('stock-valuation.export.csv');
+            Route::get('/stock-valuation/export/pdf', [StockValuationReportController::class, 'exportPdf'])->name('stock-valuation.export.pdf');
 
-            Route::get('/finance-aging', [ReportController::class, 'financeAging'])->name('finance-aging');
-            Route::get('/finance-aging/export/csv', [ReportController::class, 'exportFinanceCsv'])->name('finance-aging.export.csv');
-            Route::get('/finance-aging/export/pdf', [ReportController::class, 'exportFinancePdf'])->name('finance-aging.export.pdf');
+            Route::get('/finance-aging', [FinanceAgingReportController::class, 'index'])->name('finance-aging');
+            Route::get('/finance-aging/export/csv', [FinanceAgingReportController::class, 'exportCsv'])->name('finance-aging.export.csv');
+            Route::get('/finance-aging/export/pdf', [FinanceAgingReportController::class, 'exportPdf'])->name('finance-aging.export.pdf');
         });
 
         // Manajemen Users
@@ -257,10 +263,4 @@ Route::middleware('auth')->group(function () {
 });
 
 // Fallback route to serve public storage files when symlinks cannot be created (e.g. Windows without admin privileges)
-Route::get('/storage/{path}', function (string $path) {
-    $filePath = storage_path('app/public/'.$path);
-
-    abort_unless(file_exists($filePath), 404);
-
-    return response()->file($filePath);
-})->where('path', '.*');
+Route::get('/storage/{path}', [StorageFileController::class, 'show'])->where('path', '.*');

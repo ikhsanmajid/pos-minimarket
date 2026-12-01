@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PromotionFunding;
+use App\Support\CoFundingSplitCalculator;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Model;
@@ -54,60 +55,46 @@ class AppliedPromotion extends Model
     protected static function booted(): void
     {
         static::creating(function (AppliedPromotion $model): void {
-            $discount = round((float) ($model->discount_amount ?? 0), 2);
-            $fundingVal = $model->funding instanceof PromotionFunding
-                ? $model->funding->value
-                : (string) ($model->funding ?? 'store');
-
-            $storeShare = 100.0;
-            $supplierId = $model->supplier_id;
-
-            if ($fundingVal === PromotionFunding::Supplier->value) {
-                $storeShare = 0.0;
-            } elseif ($fundingVal === PromotionFunding::Shared->value) {
-                $storeShare = 50.0;
+            $attributes = $model->getAttributes();
+            if (
+                array_key_exists('claim_status', $attributes)
+                && (array_key_exists('store_discount_amount', $attributes) || array_key_exists('supplier_discount_amount', $attributes))
+            ) {
+                return;
             }
 
-            if ($model->promotion_id !== null) {
-                $promo = Promotion::query()
-                    ->select(['id', 'supplier_id', 'store_share_percent'])
-                    ->find($model->promotion_id);
-                if ($promo !== null) {
-                    $supplierId = $supplierId ?? $promo->supplier_id;
-                    if ($fundingVal === PromotionFunding::Shared->value) {
+            $discount = round((float) ($model->discount_amount ?? 0), 2);
+            $fundingVal = $model->funding->value;
+
+            $storeShare = null;
+            $supplierId = $model->supplier_id;
+
+            if ($fundingVal !== PromotionFunding::Store->value) {
+                if ($model->promotion_id !== null) {
+                    $promo = Promotion::query()
+                        ->select(['id', 'supplier_id', 'store_share_percent'])
+                        ->find($model->promotion_id);
+                    if ($promo !== null) {
+                        $supplierId = $supplierId ?? $promo->supplier_id;
                         $storeShare = (float) $promo->store_share_percent;
                     }
-                }
-            } elseif ($model->voucher_id !== null) {
-                $voucher = Voucher::query()
-                    ->select(['id', 'supplier_id', 'store_share_percent'])
-                    ->find($model->voucher_id);
-                if ($voucher !== null) {
-                    $supplierId = $supplierId ?? $voucher->supplier_id;
-                    if ($fundingVal === PromotionFunding::Shared->value) {
+                } elseif ($model->voucher_id !== null) {
+                    $voucher = Voucher::query()
+                        ->select(['id', 'supplier_id', 'store_share_percent'])
+                        ->find($model->voucher_id);
+                    if ($voucher !== null) {
+                        $supplierId = $supplierId ?? $voucher->supplier_id;
                         $storeShare = (float) $voucher->store_share_percent;
                     }
                 }
             }
 
-            if ($fundingVal === PromotionFunding::Store->value) {
-                $model->supplier_id = null;
-                $model->store_discount_amount = $discount;
-                $model->supplier_discount_amount = 0;
-                $model->claim_status = 'not_applicable';
-            } elseif ($fundingVal === PromotionFunding::Supplier->value) {
-                $model->supplier_id = $supplierId;
-                $model->store_discount_amount = 0;
-                $model->supplier_discount_amount = $discount;
-                $model->claim_status = $discount > 0 ? 'pending' : 'not_applicable';
-            } else {
-                $storeAmt = round($discount * ($storeShare / 100), 2);
-                $supplierAmt = round($discount - $storeAmt, 2);
-                $model->supplier_id = $supplierId;
-                $model->store_discount_amount = $storeAmt;
-                $model->supplier_discount_amount = $supplierAmt;
-                $model->claim_status = $supplierAmt > 0 ? 'pending' : 'not_applicable';
-            }
+            $split = CoFundingSplitCalculator::splitDiscount($discount, $fundingVal, $supplierId, $storeShare);
+
+            $model->supplier_id = $split['supplier_id'] !== null ? max(0, $split['supplier_id']) : null;
+            $model->store_discount_amount = $split['store_discount_amount'];
+            $model->supplier_discount_amount = $split['supplier_discount_amount'];
+            $model->claim_status = $split['claim_status'];
         });
     }
 

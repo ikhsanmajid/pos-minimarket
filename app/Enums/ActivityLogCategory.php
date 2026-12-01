@@ -2,33 +2,7 @@
 
 namespace App\Enums;
 
-use App\Models\AccountPayable;
-use App\Models\CashRegister;
-use App\Models\CashierShift;
-use App\Models\Category;
-use App\Models\Customer;
-use App\Models\CustomerPointLedger;
-use App\Models\FinancialAccount;
-use App\Models\FinancialCategory;
-use App\Models\FinancialTransaction;
-use App\Models\PayablePayment;
-use App\Models\Product;
-use App\Models\ProductMemberPrice;
-use App\Models\ProductPriceTier;
-use App\Models\Promotion;
-use App\Models\PurchaseOrder;
-use App\Models\PurchaseOrderReceipt;
-use App\Models\PurchaseReturn;
-use App\Models\SalesReturn;
-use App\Models\ShiftCashMovement;
-use App\Models\StockAdjustment;
-use App\Models\StockOpname;
-use App\Models\StoreSetting;
-use App\Models\Supplier;
-use App\Models\Transaction;
-use App\Models\User;
-use App\Models\Voucher;
-use App\Models\VoucherRedemption;
+use App\Services\Audit\ActivitySubjectRegistry;
 
 enum ActivityLogCategory: string
 {
@@ -103,116 +77,28 @@ enum ActivityLogCategory: string
     }
 
     /**
-     * Class model yang terkait dengan kategori ini (jika ada)
+     * Class model utama yang terkait dengan kategori ini (didelegasikan ke ActivitySubjectRegistry).
+     *
+     * @return class-string|null
      */
     public function modelClass(): ?string
     {
-        return match ($this) {
-            self::Product => Product::class,
-            self::User => User::class,
-            self::Category => Category::class,
-            self::Transaction => Transaction::class,
-            self::CashierShift => CashierShift::class,
-            self::CashRegister => CashRegister::class,
-            self::Customer => Customer::class,
-            self::Promotion => Promotion::class,
-            self::Supplier => Supplier::class,
-            self::PurchaseOrder => PurchaseOrder::class,
-            self::Finance => FinancialAccount::class,
-            self::StockAdjustment => StockAdjustment::class,
-            self::StockOpname => StockOpname::class,
-            self::StoreSetting => StoreSetting::class,
-            default => null,
-        };
+        return ActivitySubjectRegistry::primaryModelClass($this);
     }
 
     /**
-     * Petakan subject_type (nama class model) ke kategori log
+     * Petakan subject_type (nama class model) ke kategori log.
      */
     public static function fromSubjectType(?string $subjectType): ?self
     {
-        if (empty($subjectType)) {
-            return null;
-        }
-
-        $baseName = class_basename($subjectType);
-
-        if (in_array($baseName, [
-            class_basename(FinancialAccount::class),
-            class_basename(FinancialCategory::class),
-            class_basename(FinancialTransaction::class),
-            class_basename(AccountPayable::class),
-            class_basename(PayablePayment::class),
-        ], true)) {
-            return self::Finance;
-        }
-
-        if (in_array($baseName, [
-            class_basename(CashierShift::class),
-            class_basename(ShiftCashMovement::class),
-        ], true)) {
-            return self::CashierShift;
-        }
-
-        if (in_array($baseName, [
-            class_basename(PurchaseOrderReceipt::class),
-            class_basename(PurchaseReturn::class),
-        ], true)) {
-            return self::PurchaseOrder;
-        }
-
-        if (in_array($baseName, [
-            class_basename(Transaction::class),
-            class_basename(SalesReturn::class),
-        ], true)) {
-            return self::Transaction;
-        }
-
-        if (in_array($baseName, [
-            class_basename(Customer::class),
-            class_basename(CustomerPointLedger::class),
-        ], true)) {
-            return self::Customer;
-        }
-
-        if (in_array($baseName, [
-            class_basename(Promotion::class),
-            class_basename(ProductPriceTier::class),
-            class_basename(ProductMemberPrice::class),
-            class_basename(Voucher::class),
-            class_basename(VoucherRedemption::class),
-        ], true)) {
-            return self::Promotion;
-        }
-
-        foreach (self::cases() as $case) {
-            $model = $case->modelClass();
-            if ($model && ($subjectType === $model || $baseName === class_basename($model))) {
-                return $case;
-            }
-        }
-
-        return null;
+        return ActivitySubjectRegistry::categoryForSubject($subjectType);
     }
 
     /**
-     * Selesaikan label kategori dari log_name dan subject_type
+     * Selesaikan label kategori dari log_name dan subject_type.
      */
     public static function resolveLabel(string $logName, ?string $subjectType = null): string
     {
-        $category = self::tryFrom($logName);
-
-        if ($category && $category !== self::Default) {
-            return $category->shortLabel();
-        }
-
-        if ($subjectType) {
-            $fromSubject = self::fromSubjectType($subjectType);
-            if ($fromSubject) {
-                return $fromSubject->shortLabel();
-            }
-        }
-
-        return $category ? $category->shortLabel() : ucfirst($logName);
+        return ActivitySubjectRegistry::resolveCategoryLabel($logName, $subjectType);
     }
 }

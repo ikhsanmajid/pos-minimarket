@@ -6,6 +6,7 @@ use App\Enums\ActivityLogCategory;
 use App\Enums\PromotionFunding;
 use App\Enums\PromotionScope;
 use App\Enums\PromotionType;
+use App\Support\ScheduleWindowEvaluator;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -162,6 +163,9 @@ class Promotion extends Model
                 'type',
                 'scope',
                 'funding',
+                'supplier_id',
+                'store_share_percent',
+                'supplier_share_percent',
                 'discount_value',
                 'max_discount_amount',
                 'min_purchase_amount',
@@ -229,34 +233,14 @@ class Promotion extends Model
         }
 
         $tz = (string) config('pos_promotions.timezone', 'Asia/Jakarta');
-        $localTime = $at->copy()->timezone($tz);
 
-        // isoWeekday: 1 = Senin ... 7 = Minggu -> bit 0..6
-        $dayBit = 1 << ($localTime->dayOfWeekIso - 1);
-        $mask = (int) ($this->days_mask ?? 127);
-
-        if (($mask & $dayBit) === 0) {
-            return false;
-        }
-
-        if ($this->time_start !== null && $this->time_end !== null) {
-            $currentHms = $localTime->format('H:i:s');
-            $startHms = strlen($this->time_start) === 5 ? "{$this->time_start}:00" : $this->time_start;
-            $endHms = strlen($this->time_end) === 5 ? "{$this->time_end}:59" : $this->time_end;
-
-            if ($startHms <= $endHms) {
-                if ($currentHms < $startHms || $currentHms > $endHms) {
-                    return false;
-                }
-            } else {
-                // Rentang lintas tengah malam (mis. 22:00 - 02:00)
-                if ($currentHms < $startHms && $currentHms > $endHms) {
-                    return false;
-                }
-            }
-        }
-
-        return true;
+        return ScheduleWindowEvaluator::matches(
+            at: $at,
+            daysMask: $this->days_mask ?: 127,
+            timeStart: $this->time_start,
+            timeEnd: $this->time_end,
+            timezone: $tz,
+        );
     }
 
     public function remainingQuota(): ?int

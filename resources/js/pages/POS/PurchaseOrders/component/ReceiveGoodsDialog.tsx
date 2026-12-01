@@ -14,7 +14,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Badge } from '@/components/ui/badge'
 import { PackageCheck, ArrowRight, AlertCircle, Info } from 'lucide-react'
-import PurchaseOrderController from '@/actions/App/Http/Controllers/PurchaseOrderController'
+import GoodsReceiptController from '@/actions/App/Http/Controllers/Procurement/GoodsReceiptController'
 import { formatRupiah } from './purchaseOrderUtils'
 
 export interface ReceiveItemInput {
@@ -153,7 +153,7 @@ export function ReceiveGoodsDialog({
 
         setProcessing(true)
         router.post(
-            PurchaseOrderController.receive.url(poId),
+            GoodsReceiptController.store.url(poId),
             {
                 supplier_delivery_note: deliveryNote || null,
                 received_date: receivedDate,

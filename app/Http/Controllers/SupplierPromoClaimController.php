@@ -6,6 +6,7 @@ use App\Enums\FinancialCategoryType;
 use App\Enums\PaymentStatus;
 use App\Enums\PromotionFunding;
 use App\Enums\TransactionStatus;
+use App\Http\Requests\SettleSupplierPromoClaimRequest;
 use App\Models\AccountPayable;
 use App\Models\AppliedPromotion;
 use App\Models\FinancialAccount;
@@ -243,28 +244,17 @@ class SupplierPromoClaimController extends Controller
         ]);
     }
 
-    public function settle(Request $request): RedirectResponse
+    public function settle(SettleSupplierPromoClaimRequest $request): RedirectResponse
     {
-        Gate::authorize('reports.finance');
-
         /** @var User $actor */
         $actor = $request->user();
 
-        $validated = $request->validate([
-            'ids' => ['required', 'array', 'min:1'],
-            'ids.*' => ['integer', 'exists:applied_promotions,id'],
-            'action' => ['required', 'string', 'in:mark_claimed,settle'],
-            'settlement_method' => ['required_if:action,settle', 'nullable', 'string', 'in:credit_note,free_goods,transfer_reimburse'],
-            'account_payable_id' => ['nullable', 'integer', 'exists:account_payables,id'],
-            'product_id' => ['nullable', 'integer', 'exists:products,id'],
-            'product_qty' => ['nullable', 'integer', 'min:1'],
-            'financial_account_id' => ['nullable', 'integer', 'exists:financial_accounts,id'],
-            'financial_category_id' => ['nullable', 'integer', 'exists:financial_categories,id'],
-            'claim_reference' => ['nullable', 'string', 'max:100'],
-            'claim_notes' => ['nullable', 'string', 'max:500'],
-        ]);
+        /** @var array<string, mixed> $validated */
+        $validated = $request->validated();
 
-        $count = $this->claimService->settleClaims($validated['ids'], $validated, $actor);
+        /** @var array<int, int> $ids */
+        $ids = $validated['ids'];
+        $count = $this->claimService->settleClaims($ids, $validated, $actor);
 
         $msg = $validated['action'] === 'mark_claimed'
             ? "{$count} klaim promo supplier ditandai sebagai Diajukan."

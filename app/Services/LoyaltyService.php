@@ -13,6 +13,7 @@ use App\Models\SalesReturn;
 use App\Models\Transaction;
 use App\Models\TransactionDetail;
 use App\Models\User;
+use App\Services\Loyalty\LoyaltyValuationCalculator;
 use App\Support\PricingMath;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
@@ -181,22 +182,8 @@ class LoyaltyService
         }
 
         $activeBalance = $this->getActivePointBalance($customer, $at);
-        $maxAmountByPercent = PricingMath::floorRupiah($safeBill * (self::MAX_REDEEM_PERCENT / 100.0));
-        $maxPointsByBill = intdiv($maxAmountByPercent, self::REDEEM_RUPIAH_PER_POINT);
-        $maxRedeemablePoints = min($activeBalance, $maxPointsByBill);
-        $maxRedeemableAmount = $maxRedeemablePoints * self::REDEEM_RUPIAH_PER_POINT;
 
-        $pointsRedeemed = max(0, min($requestedPoints, $maxRedeemablePoints));
-        $pointsRedeemAmount = $pointsRedeemed * self::REDEEM_RUPIAH_PER_POINT;
-
-        return [
-            'active_balance' => $activeBalance,
-            'max_redeemable_points' => $maxRedeemablePoints,
-            'max_redeemable_amount' => $maxRedeemableAmount,
-            'points_redeemed' => $pointsRedeemed,
-            'points_redeem_amount' => $pointsRedeemAmount,
-            'net_payable_after_redeem' => max(0, $safeBill - $pointsRedeemAmount),
-        ];
+        return LoyaltyValuationCalculator::calculateRedeem($activeBalance, $requestedPoints, $safeBill);
     }
 
     /**
@@ -224,16 +211,9 @@ class LoyaltyService
             $eligibleNetTotal += max(0, (int) ($line['line_net_after_header'] ?? $line['line_subtotal'] ?? 0));
         }
 
-        $earnBaseAmount = max(0, $eligibleNetTotal - max(0, $pointsRedeemAmount));
-        if ($earnBaseAmount < self::EARN_RUPIAH_PER_POINT) {
-            return 0;
-        }
-
-        $basePoints = intdiv($earnBaseAmount, self::EARN_RUPIAH_PER_POINT);
         $tier = $customer->tier instanceof CustomerTier ? $customer->tier : CustomerTier::Silver;
-        $multiplier = $tier->multiplier();
 
-        return (int) floor(($basePoints * $multiplier) + 1e-9);
+        return LoyaltyValuationCalculator::calculateEarnedPoints($eligibleNetTotal, $pointsRedeemAmount, $tier);
     }
 
     /**

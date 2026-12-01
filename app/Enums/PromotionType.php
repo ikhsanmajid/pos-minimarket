@@ -2,8 +2,11 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasEnumOptions;
+
 enum PromotionType: string
 {
+    use HasEnumOptions;
     case PercentageDiscount = 'percentage_discount';
     case FixedDiscount = 'fixed_discount';
     case BuyXGetY = 'buy_x_get_y';
@@ -108,6 +111,61 @@ enum PromotionType: string
         return $this === self::PaymentPromo;
     }
 
+    public function isPercentOnly(): bool
+    {
+        return in_array($this, [
+            self::PercentageDiscount,
+            self::NearExpiry,
+            self::MinSpendPercent,
+        ], true);
+    }
+
+    public function requiresDiscountValue(): bool
+    {
+        return in_array($this, [
+            self::PercentageDiscount,
+            self::FixedDiscount,
+            self::NearExpiry,
+            self::MinSpendDiscount,
+            self::MinSpendPercent,
+            self::PaymentPromo,
+            self::Cashback,
+            self::Birthday,
+            self::FirstPurchase,
+        ], true);
+    }
+
+    public function requiresMinPurchase(): bool
+    {
+        return in_array($this, [
+            self::MinSpendDiscount,
+            self::MinSpendPercent,
+            self::TebusMurah,
+            self::GiftWithPurchase,
+        ], true);
+    }
+
+    public function requiresRewardProduct(): bool
+    {
+        return in_array($this, [
+            self::TebusMurah,
+            self::GiftWithPurchase,
+        ], true);
+    }
+
+    public function usesItemScope(): bool
+    {
+        return in_array($this, [
+            self::PercentageDiscount,
+            self::FixedDiscount,
+            self::BuyXGetY,
+            self::MultibuyPrice,
+            self::NthItemDiscount,
+            self::MixMatch,
+            self::NearExpiry,
+        ], true);
+    }
+
     /**
      * Tipe promo yang aktif di UI manajemen Fase 1.
      *
@@ -126,20 +184,6 @@ enum PromotionType: string
                 self::BuyXGetY,
                 self::MultibuyPrice,
             ]
-        );
-    }
-
-    /**
-     * @return array<int, array{value: string, label: string}>
-     */
-    public static function options(): array
-    {
-        return array_map(
-            fn (self $case): array => [
-                'value' => $case->value,
-                'label' => $case->label(),
-            ],
-            self::cases()
         );
     }
 }

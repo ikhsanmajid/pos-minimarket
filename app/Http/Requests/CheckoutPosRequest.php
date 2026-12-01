@@ -40,7 +40,7 @@ class CheckoutPosRequest extends FormRequest
             'payments' => ['required', 'array', 'min:1'],
             'payments.*.payment_method' => ['required', 'string', Rule::in(array_column(PaymentMethod::cases(), 'value'))],
             'payments.*.financial_account_id' => ['required', 'integer', 'exists:financial_accounts,id'],
-            'payments.*.amount' => ['required', 'numeric', 'min:0'],
+            'payments.*.amount' => ['required', 'numeric', 'gt:0'],
             'payments.*.card_bin' => ['nullable', 'string', 'max:16'],
             'payments.*.reference_number' => ['nullable', 'string', 'max:100'],
         ];

@@ -12,6 +12,7 @@ use App\Models\PurchaseOrderItem;
 use App\Models\PurchaseOrderReceipt;
 use App\Models\StockMovement;
 use App\Models\User;
+use App\Services\Inventory\WeightedAverageCostCalculator;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -155,15 +156,16 @@ class GoodsReceiptService
                 // Harga bersih per satuan beli setelah diskon item; barang bonus (free_qty) berbiaya Rp 0
                 $netUnitCost = (float) $item->net_unit_cost;
                 $incomingTotalCost = round($qtyNow * $netUnitCost, 2);
-                $effectiveBaseUnitCost = $baseQtyReceived > 0
-                    ? round($incomingTotalCost / $baseQtyReceived, 2)
-                    : 0.0;
 
-                // Hitung Weighted Average / Moving Average HPP dalam satuan dasar
-                $newStock = $oldStock + $baseQtyReceived;
-                $newWeightedCost = $newStock > 0
-                    ? round((($oldStock * $oldCost) + $incomingTotalCost) / $newStock, 2)
-                    : $oldCost;
+                $weighted = WeightedAverageCostCalculator::calculate(
+                    currentStock: $oldStock,
+                    currentBuyPrice: $oldCost,
+                    incomingBaseQty: $baseQtyReceived,
+                    incomingTotalCost: $incomingTotalCost,
+                );
+                $effectiveBaseUnitCost = $weighted['effective_base_unit_cost'];
+                $newStock = $weighted['new_stock'];
+                $newWeightedCost = $weighted['new_weighted_cost'];
 
                 $product->stock = $newStock;
                 $product->buy_price = $newWeightedCost;

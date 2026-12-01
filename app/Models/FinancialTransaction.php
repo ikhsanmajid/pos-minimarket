@@ -86,6 +86,8 @@ class FinancialTransaction extends Model
             null => ['code' => 'manual', 'label' => 'Manual'],
             Transaction::class => ['code' => 'pos', 'label' => 'POS'],
             SalesReturn::class => ['code' => 'return', 'label' => 'Retur POS'],
+            PurchaseReturn::class => ['code' => 'purchase_return', 'label' => 'Retur Pembelian'],
+            AppliedPromotion::class => ['code' => 'supplier_claim', 'label' => 'Klaim Promo'],
             PayablePayment::class => ['code' => 'payable', 'label' => 'PO / Hutang'],
             CashierShift::class, ShiftCashMovement::class => ['code' => 'shift', 'label' => 'Shift'],
             default => ['code' => 'system', 'label' => 'Sistem'],
