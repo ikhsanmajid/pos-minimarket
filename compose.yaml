@@ -1,0 +1,69 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+            args:
+                VITE_APP_NAME: ${APP_NAME:-POS Minimarket}
+        container_name: pos-minimarket-app
+        restart: unless-stopped
+        ports:
+            - "${APP_PORT:-8080}:80"
+        env_file:
+            - path: .env.docker
+              required: false
+        environment:
+            APP_NAME: ${APP_NAME:-POS Minimarket}
+            APP_ENV: ${APP_ENV:-production}
+            APP_DEBUG: ${APP_DEBUG:-false}
+            APP_KEY: ${APP_KEY:?APP_KEY wajib diisi}
+            APP_URL: ${APP_URL:-http://localhost:8080}
+            APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Jakarta}
+            APP_LOCALE: ${APP_LOCALE:-id}
+            LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
+            LOG_LEVEL: ${LOG_LEVEL:-warning}
+            DB_CONNECTION: pgsql
+            DB_HOST: postgres
+            DB_PORT: 5432
+            DB_DATABASE: ${DB_DATABASE:-pos_minimarket}
+            DB_USERNAME: ${DB_USERNAME:-postgres}
+            DB_PASSWORD: ${DB_PASSWORD:-secret}
+            SESSION_DRIVER: ${SESSION_DRIVER:-database}
+            CACHE_STORE: ${CACHE_STORE:-database}
+            QUEUE_CONNECTION: ${QUEUE_CONNECTION:-database}
+            RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+        volumes:
+            - app_storage:/var/www/html/storage
+        depends_on:
+            postgres:
+                condition: service_healthy
+        networks:
+            - pos-network
+
+    postgres:
+        image: postgres:17-alpine
+        container_name: pos-minimarket-postgres
+        restart: unless-stopped
+        environment:
+            POSTGRES_DB: ${DB_DATABASE:-pos_minimarket}
+            POSTGRES_USER: ${DB_USERNAME:-postgres}
+            POSTGRES_PASSWORD: ${DB_PASSWORD:-secret}
+            TZ: Asia/Jakarta
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-pos_minimarket}"]
+            interval: 10s
+            timeout: 5s
+            retries: 5
+            start_period: 10s
+        networks:
+            - pos-network
+
+volumes:
+    app_storage:
+    postgres_data:
+
+networks:
+    pos-network:
+        driver: bridge
