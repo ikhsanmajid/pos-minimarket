@@ -7,8 +7,7 @@ services:
                 VITE_APP_NAME: ${APP_NAME:-POS Minimarket}
         container_name: pos-minimarket-app
         restart: unless-stopped
-        ports:
-            - "${APP_PORT:-8080}:80"
+        # <-- Bagian 'ports' dihapus agar tidak bypass Cloudflare/Nginx Proxy
         env_file:
             - path: .env.docker
               required: false
@@ -17,7 +16,7 @@ services:
             APP_ENV: ${APP_ENV:-production}
             APP_DEBUG: ${APP_DEBUG:-false}
             APP_KEY: ${APP_KEY:?APP_KEY wajib diisi}
-            APP_URL: ${APP_URL:-http://localhost:8080}
+            APP_URL: ${APP_URL:-https://pos-minimarket.syaharudinim.my.id} # <-- Sesuaikan subdomain
             APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Jakarta}
             APP_LOCALE: ${APP_LOCALE:-id}
             LOG_CHANNEL: ${LOG_CHANNEL:-stderr}
@@ -39,6 +38,7 @@ services:
                 condition: service_healthy
         networks:
             - pos-network
+            - proxy-network # <-- Tambahkan ini
 
     postgres:
         image: postgres:17-alpine
@@ -52,13 +52,17 @@ services:
         volumes:
             - postgres_data:/var/lib/postgresql/data
         healthcheck:
-            test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-pos_minimarket}"]
+            test:
+                [
+                    "CMD-SHELL",
+                    "pg_isready -U ${DB_USERNAME:-postgres} -d ${DB_DATABASE:-pos_minimarket}",
+                ]
             interval: 10s
             timeout: 5s
             retries: 5
             start_period: 10s
         networks:
-            - pos-network
+            - pos-network # <-- Tetap hanya di pos-network
 
 volumes:
     app_storage:
@@ -67,3 +71,5 @@ volumes:
 networks:
     pos-network:
         driver: bridge
+    proxy-network: # <-- Tambahkan deklarasi ini
+        external: true
